@@ -1,0 +1,46 @@
+
+\section{RG-SI sublayer parameterization}\label{appendix:rg-si-parameterization}
+
+Gaussian envelopes' standard deviations are chosen so that consecutive envelopes cross at $\sqrt{2}$. Hence, considering consecutive time-related (resp., space-related) envelopes to be distant from $\Delta t$ (resp., $\Delta x$ and $\Delta y$), their standard deviations are given by
+
+\begin{eqnarray}
+        \sigma_T & = & \frac{\Delta t}{\sqrt{2\ln{2}}}, \\
+        \sigma_X & = & \frac{\Delta x}{\sqrt{2\ln{2}}}, \\
+        \sigma_Y & = & \frac{\Delta y}{\sqrt{2\ln{2}}}.
+\end{eqnarray}
+
+\section{RG-F implementation}\label{appendix:rg-f-implementation}
+
+RG-F's forcing is parameterized using a wavelet-like decomposition. Support functions span over different scales, both in time and space, and are built so that large spatial patterns are associated to large temporal patterns. Implementation is inspired from the methodology of~\cite{leguillou2025}. Wavelet functions are defined using cosine and sine functions, windowed using a Gaussian envelope (both in time and space). Since these cosine and sine functions are associated with different wave numbers, envelope widths are adjusted accordingly (standard deviation is computed from the inverse of the corresponding wave number). Lower frequency functions are thus windowed by broader envelopes.
+
+Regarding the regularization, we penalize deviation from 0 for the forcing. Assuming that we have considered $N$ different scales, since each decomposition coefficient weight a single basis function, it can be matched to its corresponding scale. Regrouping the coefficient by similar scale yields $N$ sets of coefficients, $\left( \theta_1 \in \mathbb{R}^{M_1}, \dots, \theta_N \in \mathbb{R}^{M_N} \right)$. We have tried to equally penalize these coefficients by defining
+
+\begin{equation}
+    \loss{reg}\left(\theta\right) = \sum_{i=1}^{N} {\lVert \theta_{i} \rVert}^2,
+\end{equation}
+
+but such penalization was actually preventing the model from accurately reconstructing the surface field. Indeed, forcing was either too strongly constrained and thus hardly able to improve the RG0 model, or too loosely constrained and producing small-scale-intensified fields that resulted in very noisy surface stream function reconstructions. To overcome this issue, we penalize the coefficients according to their scale. Hence, denoting $\left( k_1, \dots, k_N \right)$ the typical wave numbers of each scale, we penalize the decomposition coefficients using
+
+
+\begin{equation}
+    \loss{reg}\left(\theta\right) = \sum_{i=1}^{N} {\left( \frac{k_i}{k_1} \right)}^{2}{\lVert \theta_{i} \rVert}^2.
+\end{equation}
+
+Indeed, since small scales (large $k_i$) are expected to carry less energy, we increase the strength of the regularization for such scales following a 2 power law. Using this regularization has improved the RG-F reconstruction capacities while producing smoother fields. Relative weighting of the regularization cost function in comparison to the observation loss is then adjusted using the hyperparameter $\gamma$ as introduced in~\cref{def:RG-SI-reg}.
+
+
+\section{Projected three-layer QG sublayer stream function performances}
+
+\begin{figure}[h]
+    \begin{center}
+        \includegraphics[width=\textwidth]{qg3l_all_rmses_.pdf}
+    \end{center}
+    \caption{nRMSE on surface stream function (top row) and velocities (bottom row), averaged over 12 20-days periods, each separated by 20 days, on Z1 (left) and Z2 (right). Standard RG-SI model is identified by the solid blue line, RG-SI with coefficient obtained through the projection of $\sf_2$ (from the reference three-layer QG model) onto the reduced order space is shown by the green line and RG-F by the brown one. Y-axis is shared by both panels.}\label{fig:qg3L-proj-rmses}
+\end{figure}
+
+\begin{figure}[h]
+    \begin{center}
+        \includegraphics[width=\textwidth]{qg3l_Dt_psi2_rmses.pdf}
+    \end{center}
+    \caption{nRMSE on material derivative of three-layer QG sublayer stream function (averaged over 12 20-days periods, each separated by 20 days) on Z1 (left) and Z2 (right). Standard RG-SI model is identified by the solid blue line whereas RG-SI with coefficient obtained through the projection of $\sf_2$ (from the reference three-layer QG model) onto the reduced order space is shown by the green line. Y-axis is shared by both panels.}\label{fig:qg3L-Dtpsi2-rmse}
+\end{figure}
