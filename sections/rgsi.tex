@@ -4,7 +4,7 @@ In this section, we present a modified reduced-gravity QG model that aims at cap
 We begin with a reminder of the standard multilayer Quasi-Geostrophic theory and the truncated one-layer reduced-gravity model. 
 
 \subsection{Multilayer Quasi-Geostrophic theory}
-QG dynamics relies on the material conservation of PV by geostrophic flow. Both the PV and the geostrophic flow can be expressed using the stream function which (through the inversion of the elliptic operator mapping stream function to PV) allows recovering the geostrophic flow from the PV itself~\cite{hoskins1985}.  Multilayer QG, the vertical discretization of the continuously stratified QG equation, is obtained by stacking layers of fluid with constant vertical properties~\cite{pedlosky1987,vallis2006} inside which PV is conserved. In the following we recall these equations in a $N$-layer fluid. Using underlined vector symbol to represent layered fields ($\vect{\chi}= \transpose{\begin{bmatrix}\chi_1, \dots, \chi_N\end{bmatrix}}$), we denote
+QG dynamics relies on the material conservation of PV by geostrophic flow. Both the PV and the geostrophic flow can be expressed using the stream function which (through the inversion of the elliptic operator mapping stream function to PV) allows recovering the geostrophic flow from the PV itself~\cite{hoskins1985}.  Multilayer QG, the vertical discretization of the continuously stratified QG equation, is obtained by stacking layers of fluid, each with constant density and vertically uniform horizontal velocities, inside which PV is conserved~\cite{pedlosky1987,vallis2006}. In the following we recall these equations in a $N$-layer fluid. Using underlined vector symbol to represent layered fields ($\vect{\chi}= \transpose{\begin{bmatrix}\chi_1, \dots, \chi_N\end{bmatrix}}$), we denote
 \begin{itemize}
     \item $\vect{\rho}$ the reference layer densities,
     \item $\vect{H}$ the reference layer thickness,
@@ -17,7 +17,7 @@ Introducing the horizontal gradient $\grad = \transpose{\begin{bmatrix} \pdvx & 
     \pv_i = \lap \sf_i - f_0^2 {\left(\mat{A} \vect{\sf}\right)}_i, \label{def:pv-ml}\\
     \pdvt{\pv_i} + \gradperp \sf_i \cdot \grad \pv_i = 0\label{def:pv-adv}.
 \end{eqnarray}
-Here, the stretching matrix $\mat{A}$, is given by
+Here, the stretching matrix $\mat{A}$ is given by
 \begin{equation}
     \mat{A} = \begin{bmatrix}
         \left( \frac{1}{H_1 g_1} + \frac{1}{H_1 g_2} \right) & -\frac{1}{H_1 g_2} & \makebox[1.5cm]{$.$} & \makebox[1.5cm]{$.$} \\[0.5em]
@@ -50,8 +50,8 @@ In practice, instead of determining typical layer depths and reduced gravity con
 Direct observations through satellite sensing are only able to measure sea surface height (SSH), which can be matched to the top layer stream function $\sf_1$ in the QG framework. 
 Remote sensing alone can not provide direct measurement on the sublayer flow $\sf_2$. 
 Accordingly, the reduced-gravity model as expressed in~\cref{eq:qg-rg} was used to perform dynamical interpolation~\cite{ubelmann2015,ubelmann2016}. 
-Benefiting from the ability of the QG model to generate non-linear dynamics, such method has been able to outperform optimal interpolation. 
-However, due to the truncated QG equations, significant errors can emerge as pointed out in~\citeA{manucharyan2021}. 
+Benefiting from the ability of the QG model to generate nonlinear dynamics, such method has been able to outperform optimal interpolation. 
+However, due to the truncated QG equations, substancial errors can emerge as pointed out in~\citeA{manucharyan2021}. 
 In order to address this limitation, the VarDyn framework~\cite{leguillou2023,leguillou2025} proposed to take into account model errors by introducing an infinitesimal external forcing, $\epsilon$, into the advection equation,
 \begin{equation}
     \pdvt{\pv^{RG}} + J\left(\sf_1, \pv^{RG}\right) = \epsilon.
@@ -70,13 +70,13 @@ Using this decomposition into the PV upper layer advection equation~\eqref{def:p
     && = - \frac{f_0^2}{H_1 g_2} \Dt{\sf_2}.
 \end{eqnarray}
 From this expression, we note that the usual RG model advection matches this multilayer formulation when $\Dt*{\sf_2}=0$. 
-Addressing the truncation error of the RG model resumes to emulating the right-hand side of~\cref{def:qg-rg-adv-corr}. 
+Addressing the truncation error of the RG model reduces to emulating the right-hand side of~\cref{def:qg-rg-adv-corr}. 
 Since $\sf_1$ is the prognostic variable of the model, computing $\Dt*{\sf_2}$ boils down to estimating $\sf_2$. Denoting $\tilde{\sf}_2$ such estimation, we define the corrected RG advection by
 \begin{equation}
     \pdvt{\pv^{RG}} + J\left(\sf_1, \pv^{RG}\right) = - \frac{f_0^2}{H_1 g_2} \Dt{\tilde{\sf}_2}.
 \end{equation}
 
-In the following, this model will be referred to as RG-SI (Reduced Gravity - Sublayer Inferred). Additionally to explicitly addressing the RG-related truncation error, this method also provides a proxy for the sublayer stream function, through $\tilde{\sf}_2$. Our specific parameterization of $\tilde{\sf}_2$ will be detailed in~\cref{sec:forward-model}. 
+In the following, this model will be referred to as RG-SI (Reduced Gravity - Sublayer Inferred). In addition to explicitly addressing the RG-related truncation error, this method also provides a proxy for the sublayer stream function, through $\tilde{\sf}_2$. Our specific parameterization of $\tilde{\sf}_2$ will be detailed in~\cref{sec:forward-model}. 
 
 \subsection{Further extensions and remarks on the Reduced-Gravity Sublayer-Inferred QG model}
 \subsubsection{Approximate lower-layer PV conservation} \label{sec:PV2reg}
@@ -99,20 +99,20 @@ Since in our approach, $\sf_2$ will remain approximated, this equation will only
 Other than the truncation error, incorrect model stratification parameters (the $H_i$ or the $g_i$) could result in mismatch in the surface flow dynamics. Since a key characteristic of the flow dynamics is first baroclinic deformation radius, in order to increase the robustness of our two-layer-like model, we wish to allow for adjustments of such radius. Given the diagonalization of the two-layer stretching matrix,
 
 \begin{equation}
-    \mat{A}= \mat{C}_{\mathrm{M2L}}\begin{bmatrix}\lambda_{\rightleftarrows} & 0 \\ 0 & \lambda_{\rightrightarrows}\end{bmatrix}\mat{C}_{\mathrm{L2M}},
+    \mat{A}= \mat{C}_{\mathrm{M2L}}\begin{bmatrix}\lambda_{bc} & 0 \\ 0 & \lambda_{bt}\end{bmatrix}\mat{C}_{\mathrm{L2M}},
 \end{equation}
 
-where $\lambda_{\rightleftarrows}$ is the baroclinic-related eigenvalue and $\lambda_{\rightrightarrows}$ the barotropic one, and $\mat{C}_{\mathrm{M2L}}$ (resp., $\mat{C}_{\mathrm{L2M}}$) the modes to layers (resp., layers to modes) passage matrix. The baroclinic radius correction is performed by introducing the parameter $\alpha$, and the modified stretching matrix,
+where $\lambda_{bc}$ is the baroclinic-related eigenvalue and $\lambda_{bt}$ the barotropic one, and $\mat{C}_{\mathrm{M2L}}$ and $\mat{C}_{\mathrm{L2M}}$ denote the modes-to-layers and layers-to-modes passages matrices, respectively. The baroclinic radius correction is performed by introducing the parameter $\alpha$, and the modified stretching matrix,
 
 \begin{eqnarray}
-    \tilde{\mat{A}}\left(\alpha\right) & = & \mat{C}_{\mathrm{M2L}}\begin{bmatrix}\left(1+\alpha\right)\lambda_{\rightleftarrows} & 0 \\ 0 & \lambda_{\rightrightarrows}\end{bmatrix}\mat{C}_{\mathrm{L2M}}, \\
-    && = \mat{A} + \alpha\lambda_{\rightleftarrows}\mat{C}_{\mathrm{M2L}}\begin{bmatrix}1 & 0 \\ 0 & 0\end{bmatrix}\mat{C}_{\mathrm{L2M}},
+    \tilde{\mat{A}}\left(\alpha\right) & = & \mat{C}_{\mathrm{M2L}}\begin{bmatrix}\left(1+\alpha\right)\lambda_{bc} & 0 \\ 0 & \lambda_{bt}\end{bmatrix}\mat{C}_{\mathrm{L2M}}, \\
+    && = \mat{A} + \alpha\lambda_{bc}\mat{C}_{\mathrm{M2L}}\begin{bmatrix}1 & 0 \\ 0 & 0\end{bmatrix}\mat{C}_{\mathrm{L2M}},
 \end{eqnarray}
 
-which coincides with the default stretching matrix when $\alpha=0$. Although $\tilde{\mat{A}}\left(\alpha\right)$ is a function of $\alpha$, in the following, we will simply write $\tilde{\mat{A}}$. The barotropic deformation radius then remains unchanged as it is linked to the total depth which can be quite easily approximated whereas the baroclinic deformation radius, $L_{\rightleftarrows}$ becomes
+which coincides with the default stretching matrix when $\alpha=0$. Although $\tilde{\mat{A}}\left(\alpha\right)$ is a function of $\alpha$, in the following, we will simply write $\tilde{\mat{A}}$. The barotropic deformation radius then remains unchanged as it is linked to the total depth which can be quite easily approximated whereas the baroclinic deformation radius, $L_{bc}$ becomes
 
 \begin{equation}
-    L_{\rightleftarrows} = \frac{1}{f_0 \sqrt{\left(1+\alpha\right)\lambda_{\rightleftarrows}}}.
+    L_{bc} = \frac{1}{f_0 \sqrt{\left(1+\alpha\right)\lambda_{bc}}}.
 \end{equation}
 
 Our model implementation replaces $\mat{A}$ by $\tilde{\mat{A}}$ in the usual two-layer QG equations and the parameter $\alpha$ is added in the control vector, granting one additional degree of freedom for the variational assimilation. Denoting $\tilde{\mat{A}}_{i,j}$ the $i$-th row, $j$-th column of $\tilde{\mat{A}}$, the final formulation of the RG-SI model equations are therefore

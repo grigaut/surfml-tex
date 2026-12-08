@@ -1,26 +1,26 @@
 
 \section{Method validation}\label{sec:method-validation}
 
-We have considered two observing system simulation experiment (OSSE) validation experiments. In the first one, we have set a double-gyre experiment using a three-layer QG model (QG3L). The reconstruction error from the RG model is mostly explained by the truncation of the QG equations. The second validation experiment uses reference surface fields from the high-resolution, realistic simulation eNATL60 simulation~\cite{brodeau2020}, which is based on NEMO~\cite{madec2024} an includes realistic forcings and bathymetry. This experiment investigates the capability of our model in depicting a flow that present ageostrophic, complex and rich dynamical features.
+We have considered two observing system simulation experiment (OSSE) validation experiments. In the first one, we have set a double-gyre experiment using a three-layer QG model (QG3L). The reconstruction error from the RG model is mostly explained by the truncation of the QG equations. The second validation experiment uses reference surface fields from the high-resolution, realistic simulation eNATL60 simulation~\cite{brodeau2020}, which is based on NEMO~\cite{madec2024} and includes realistic forcings and bathymetry. This experiment investigates the capability of our model in depicting a flow that present ageostrophic, complex and rich dynamical features.
 
 \subsection{Configuration of OSSEs}
 
-We retrieved ideal initial condition (IC) and boundary conditions (BC) from the surface flow of the reference simulation. Hence, since all tested frameworks (RG0, RG-F, RG-SI) share identical IC and BC, differences in performances only result from model error and its correction. Although IC and BC can be included in the control vector to further extend the scope of this work, their estimation through variational assimilation is already a field of study of its own~\cite{cong1998,zou1995,gunson1996,seiler1993,ayoub2006} and would require additional investigations.
+We retrieved ideal initial condition (IC) and boundary conditions (BC) from the surface flow of the reference simulation. Hence, since all tested frameworks (RG0, RG-F, RG-SI) share identical IC and BC, differences in performance only result from model error and its correction. Although IC and BC can be included in the control vector to further extend the scope of this work, their estimation through variational assimilation is already a field of study of its own~\cite{cong1998,zou1995,gunson1996,seiler1993,ayoub2006} and would require additional investigations.
 
-In both experiments, observations are drawn from the surface using an OSSE that simulates SWOT-like sampling tracks. Satellite track example can be found in~\cref{fig:satellite-track}, along with the cumulative passages of the tracks over a 20-days period.
+In both experiments, observations are drawn from the surface using an OSSE that simulates SWOT-like sampling tracks. Satellite track example can be found in~\cref{fig:satellite-track}, along with the cumulative passages of the tracks over a 20-day period.
 
 \begin{figure}[h]
     \begin{center}
         \includegraphics[width=0.95\textwidth]{satellite_track.pdf}
     \end{center}
-    \caption{Example of simulated satellite track over the surface (surface fields extracted from a QG3L double-gyre simulation). Last panel shows how many times has a pixel been observed over the 20-days period.}\label{fig:satellite-track}
+    \caption{Example of simulated satellite track over the surface (surface fields extracted from a QG3L double-gyre simulation). Last panel shows how many times has a pixel been observed over the 20-day period.}\label{fig:satellite-track}
 \end{figure}
 
 Assimilation is conducted on 20 days-long periods. Over these periods, satellite passages are simulated and, when a track spans over the considered domain, observation loss is evaluated using the collected data. Regarding the RG-SI model, regularization cost function is computed at every time step. Details on the implementation of the RG-F forcing and regularization are given in~\ref{appendix:rg-f-implementation}.
 
-During the variational assimilation process, all parameterized fields are instantiated at 0. Therefore, RG-SI's initial observation loss is the exact same as the RG0 one since the bottom layer appears to be at rest. Optimization was stopped after 200 iterations as longer optimization did not yield any significant improvement in the cost function for each of the models.
+During the variational assimilation process, all parameterized fields are instantiated at 0. Therefore, RG-SI's initial observation loss is the exact same as the RG0 one since the bottom layer appears to be at rest. Optimization was stopped after 200 iterations as longer optimization did not yield any substancial improvement in the cost function for each of the models.
 
-After the assimilation process is completed, model performances are evaluated using the normalized Root Mean Squared Error (nRMSE). Given a stream function field $\sf$ and its reference value $\sf_{\mathrm{ref}}$, the corresponding nRMSE is
+After the assimilation process is completed, model performance is evaluated using the normalized Root Mean Squared Error (nRMSE). Given a stream function field $\sf$ and its reference value $\sf_{\mathrm{ref}}$, the corresponding nRMSE is
 
 \begin{equation}
     \mathrm{nRMSE}\left(\sf, \sf_{\mathrm{ref}}\right) = \sqrt{\frac{{\lVert \sf - \sf_{\mathrm{ref}} \rVert}^2}{{\lVert \sf_{\mathrm{ref}} \rVert}^2}}.
@@ -35,13 +35,13 @@ Therefore, perfect field reconstruction would result in a nRMSE score of 0 where
 
 \subsection{3-layer QG double gyre}\label{sec:qg3l}
 
-In the following the reference surface fields are established using a three-layer QG simulation in a double-gyre configuration. Within this framework, we can assess the ability of the RG-SI model in reconstructing top layer dynamics and compare its performances with a RG model with no error correction (RG0) and a RG model whose error is prescribed though an external forcing, RG-F (Reduced Gravity - Forced). Two variants of this setup have been explored. One where model parameters (reference layer depth, reduced gravity values\dots) are the same in the reference QG model and in the RG counterparts. Not only does this configuration confine the error sources to truncation error, it also allows for a fair comparison of $\tilde{\sf}_2$ and $\sf_2$. In the other variant, model parameters are modified to assess the robustness of each of the models when dealing with incorrect baroclinic deformation radius. Since the reference emulates the dynamics over a $\qty{2560}{\kilo\meter}$ by $\qty{5120}{\kilo\meter}$ domain, we have decided to perform data assimilation on subdomains of the said area. We selected two $\qty{640}{\kilo\meter}$ x $\qty{1280}{\kilo\meter}$ zones, Z1, Z2, presenting different dynamical features.
+In the following the reference surface fields are established using a three-layer QG simulation in a double-gyre configuration. Within this framework, we can assess the ability of the RG-SI model in reconstructing top layer dynamics and compare its performance to the RG-F framework. Two variants of this setup have been explored. One where model parameters (reference layer depth, reduced gravity values\dots) are the same in the reference QG model and in the RG counterparts. Not only does this configuration confine the error sources to truncation error, it also allows for a fair comparison of $\tilde{\sf}_2$ and $\sf_2$. In the other variant, model parameters are modified to assess the robustness of each of the models when dealing with incorrect baroclinic deformation radius. Since the reference emulates the dynamics over a $\qty{2560}{\kilo\meter}$ by $\qty{5120}{\kilo\meter}$ domain, we have decided to perform data assimilation on subdomains of the said area. We selected two $\qty{640}{\kilo\meter}$ x $\qty{1280}{\kilo\meter}$ zones, Z1, Z2, presenting different dynamical features.
 
 \begin{figure}[h]
     \begin{center}
         \includegraphics[width=0.7\textwidth]{zones.pdf}
     \end{center}
-    \caption{Detail of the 4 zones of the three-layer QG experiment.}
+    \caption{Detail of the two zones of the three-layer QG experiment.}
 \end{figure}
 
 Z1 is at the core of the eastward jet and presents a surface intensified dynamics whereas on Z2 the barotropic component of the flow is stronger. In both zones, the OSSE follows the same tracks, observing 13243 gridpoints. Number of control parameters for the different models are detailed in~\cref{tab:qg3l-control-vector-size}.
@@ -89,13 +89,13 @@ Both the reference and the models (RG-SI, RG-F, RG0) were configured with the sa
     \caption{Model parameters. $R_d$ denotes the first baroclinic deformation radius.}\label{tab:qg3l-model-parameters}
 \end{table}
 
-Since the reference simulation is forced by wind to generate a double-gyre circulation, we also include the wind as an external forcing within the advection equations for all models. Denoting $\tau = \transpose{\begin{bmatrix} \tau_x & \tau_y \end{bmatrix}}$ the wind stress tensor, the advection equation rewrites
+Since the reference simulation is forced by wind to generate a double-gyre circulation, we also include the wind as an external forcing within the advection equations for all models. Denoting $\tau = \transpose{\begin{bmatrix} \tau_x & \tau_y \end{bmatrix}}$ the wind-stress tensor, the advection equation rewrites
 
-\begin{equation}
+\begin{equation}\label{eq:generic-pv-rg-conservation}
     \pdvt{q^{RG}} + \gradperp \sf_1 \cdot \grad {\pv}^{RG} = F + \gradperp \cdot \tau
 \end{equation}
 
-where $F$ represent the additional forcing that depends on the framework,
+where $F$ represents the additional forcing that depends on the framework,
 
 \begin{eqnarray}
     F_{\mathrm{RG}} & = & 0, \\
@@ -103,17 +103,17 @@ where $F$ represent the additional forcing that depends on the framework,
     F_{\mathrm{RG-SI}} & = & f_0^2 \tilde{\mat{A}}_{1,2}\Dt{\tilde{\sf}_2}.
 \end{eqnarray}
 
-Both RG-F and RG-SI regularizations are scaled through an hyperparameter ($\gamma$). The value of $\gamma$ has been taken constant over all areas and assimilation periods. Regarding RG-SI, its value has been fitted so that regularization cost function on first assimilation step was around 1\%-1‰ of the observation loss in all areas and periods. Therefore, cost function is dominated by the observation error at first, which is then reduced in priority. Regarding RG-F, the value $\gamma$ has been empirically chosen so that the model performs as best as possible while not displaying non-physical small-scale artefacts in the reconstructed fields (which it tends to do in the absence of regularization).
+Both RG-F and RG-SI regularizations are scaled through a hyperparameter ($\gamma$). The value of $\gamma$ has been taken constant over all areas and assimilation periods. Regarding RG-SI, its value has been fitted so that regularization cost function on first assimilation step was around 1\%-1‰ of the observation loss in all areas and periods. Therefore, the cost function is dominated by the observation error at first, which is then reduced in priority. Regarding RG-F, the value $\gamma$ has been empirically chosen so that the model performs as best as possible while not displaying non-physical small-scale artefacts in the reconstructed fields (which it tends to do in the absence of regularization).
 
 \subsubsection{Surface stream function reconstruction evaluation}
 
-Performances were assessed over 12 20-days periods, each separated by 20 days. For both Z1 and Z2, error scores were then averaged and the empirical standard deviation of the error computed and displayed as a dispersion around the average error as shown in~\cref{fig:qg3L-nrmses}. Velocity nRMSEs were computed by retrieving velocity fields from the reference stream function.
+Performance was assessed over 12 20-day periods, each separated by 20 days. For both Z1 and Z2, error scores were then averaged and the empirical standard deviation of the error computed and displayed as a dispersion around the average error as shown in~\cref{fig:qg3L-nrmses}. Velocity nRMSEs were computed by retrieving velocity fields from the reference stream function.
 
 \begin{figure}[h]
     \begin{center}
         \includegraphics[width=\textwidth]{qg3l_all_rmses.pdf}
     \end{center}
-    \caption{nRMSE on three-layer QG surface stream function (top row) and velocities (bottom row), averaged over 12 20-days periods, each separated by 20 days, on Z1 (left) and Z2 (right). Lines represent the nRMSE average and the shaded area the standard deviation. Models are identified by the line color, black for RG0, brown for RG-F and blue for RG-SI. The dashed line represents non-regularized RG-SI (hence $\gamma = 0$ in~\cref{def:RG-SI-reg}). Y-axis is shared in each row.}\label{fig:qg3L-nrmses}
+    \caption{nRMSE on three-layer QG surface stream function (top row) and velocities (bottom row), averaged over 12 20-day periods, each separated by 20 days, on Z1 (left) and Z2 (right). Lines represent the nRMSE average and the shaded area the standard deviation. Models are identified by the line color, black for RG0, brown for RG-F and blue for RG-SI. The dashed line represents non-regularized RG-SI (hence $\gamma = 0$ in~\cref{def:RG-SI-reg}). Y-axis is shared in each row.}\label{fig:qg3L-nrmses}
 \end{figure}
 
 The RG-SI method is able to reconstruct the surface stream function with high fidelity (averaged nRMSE on Z1 is about 0.029 and about 0.016 on Z2 as detailed in~\cref{tab:qg3l-nrmses}) along with its gradient (providing the velocity). The introduction of the regularization, not only allows the variational problem to be well constrained, but also halves the average nRMSE over both zones. Looking at the velocity errors, especially in Z2, it also clearly improves the reconstruction of the stream function gradient. In all four panels we also see that the regularization flattens the nRMSE, suggesting that it helps to constrain the model when observations are sparse.
@@ -157,7 +157,7 @@ As the RG-SI method provides an estimation for the sublayer flow, $\sf_2$, we ha
     \begin{center}
         \includegraphics[width=\textwidth]{qg3l_psi2_rmses.pdf}
     \end{center}
-    \caption{nRMSE on three-layer QG sublayer stream function (averaged over 12 20-days periods, each separated by 20 days) on Z1 (left) and Z2 (right). RG-SI model is identified by the solid blue line and non-regularized RG-SI by the dashed blue line. Y-axis is shared by both panels.}\label{fig:qg3L-psi2-rmse}
+    \caption{nRMSE on three-layer QG sublayer stream function (averaged over 12 20-day periods, each separated by 20 days) on Z1 (left) and Z2 (right). RG-SI model is identified by the solid blue line and non-regularized RG-SI by the dashed blue line. Y-axis is shared by both panels.}\label{fig:qg3L-psi2-rmse}
 \end{figure}
 Although results show that the regularization improves the reconstruction of $\sf_2$ by $\tilde{\sf}_2$, the quality of the overall reconstruction is far from being as good as it was for the surface flow. We understand this result as follows: although the parameterized field is indeed $\sf_2$, the actual field is never directly used by the model. What matters when emulating the dynamics is $\Dt*{\tilde{\sf}_2}$. Therefore, although $\sf_2$ might not be accurately represented by $\tilde{\sf}_2$, as long as $\Dt*{\sf_2}$ is by $\Dt*{\tilde{\sf}_2}$, the surface dynamics can still be precisely reconstructed. Evaluating the nRMSE of $\Dt*{\tilde{\sf}_2}$ yields better results, as it is mostly stable around 0.5 (resp. 0.15) in Z1 (resp. Z2). Corresponding figures can be found in the appendix (\cref{fig:qg3L-Dtpsi2-rmse}). Although still not as good as top layer reconstruction scores, $\Dt*{\tilde{\sf_2}}$ is better reconstructed than the field itself. Actually, when projecting the reference sublayer stream function onto the reduced-order space, the resulting error in $\Dt*{\tilde{\sf_2}}$ is not very far from the one obtained using RG-SI.
 
@@ -191,7 +191,7 @@ We then conducted the same experiment as before and monitored the ability of the
     \caption{nRMSE on three-layer QG surface stream function (averaged over 12 different assimilation periods each of 20 days) on Z1 (left) and Z2 (right) using perturbed models. Lines represent the nRMSE average and the shaded area the standard deviation. Models are identified by the line color, black for RG0, brown for RG-F and dark blue for RG-SI. A light blue line is used for the RG-SI model with $\alpha=0$ (hence no deformation radius correction).}
 \end{figure}
 
-Here again, RG-SI accurately reconstructs the surface flow dynamics. The comparison of error scores of the standard RG-SI model and its counterpart with fixed $\alpha = 0$ shows that the introduction of a single additional parameter into the control vector results in an error reduction of more than 2 (see~\cref{tab:qg3l-pert-nrmses}). $\mathrm{nRMSE}_{\mathrm{vel}}$ scores are not displayed as they do not provide further information to the nRMSE profiles.
+Here again, RG-SI accurately reconstructs the surface flow dynamics. The comparison of error scores of the standard RG-SI model and its counterpart with fixed $\alpha = 0$ shows that the introduction of a single additional parameter into the control vector results in an error reduction by more than a factor of two (see~\cref{tab:qg3l-pert-nrmses}). $\mathrm{nRMSE}_{\mathrm{vel}}$ scores are not displayed as they do not provide further information to the nRMSE profiles.
 
 \begin{table}[h]
     \begin{center}
@@ -206,14 +206,14 @@ Here again, RG-SI accurately reconstructs the surface flow dynamics. The compari
     \caption{Averaged nRMSE values.}\label{tab:qg3l-pert-nrmses}
 \end{table}
 
-Relative comparison with the error scores from~\cref{tab:qg3l-nrmses} shows that, overall, RG-SI still performs worse in Z1 in the perturbed framework (absolute error difference is 0.005) and, surprisingly performs better in Z2 (reduction of error by 0.005). We reckon that this difference can be explained by the fact that the dynamics in Z2 is much more barotropic than it is in Z1. Therefore, the model performances in Z2 are not as impacted by the baroclinic radius perturbation as they are in Z1.
-Regarding RG-F performances, they are both degraded in the perturbed framework, notably in Z1 (absolute error difference is 0.07) and slightly in Z2 (error difference is 0.01). Nonetheless, perturbed RG-SI still outperform non-perturbed RG-F in reconstructing the surface flow of the three-layer QG model.
+Relative comparison with the error scores from~\cref{tab:qg3l-nrmses} shows that, overall, RG-SI still performs worse in Z1 in the perturbed framework (absolute error difference is 0.005) and, surprisingly performs better in Z2 (reduction of error by 0.005). We reckon that this difference can be explained by the fact that the dynamics in Z2 is much more barotropic than it is in Z1. Therefore, the model performance in Z2 is not as impacted by the baroclinic radius perturbation as they are in Z1.
+Regarding RG-F, we see a degradation of its performance in the perturbed framework, notably in Z1 (absolute error difference is 0.07) and slightly in Z2 (error difference is 0.01). Nonetheless, perturbed RG-SI still outperform non-perturbed RG-F in reconstructing the surface flow of the three-layer QG model.
 
 \subsection{Validation with realistic OSSE}\label{sec:enatl60}
 
 Using surface fields from the eNATL60 simulation~\cite{brodeau2020}, we monitor RG-SI's reconstruction of a fluid with ageostrophic dynamics. We have focused on a single area of dimension $\qty{680}{\kilo\meter}$ x $\qty{1030}{\kilo\meter}$ centered on $\qty{55}{\degree}$W $\qty{40}{\degree}$N. Located at the east of the US coast, this area contains Gulf Stream meanders that drive its dynamics.
 This area, t located at the east of the US coast
-Most parameters for all models are the exact same as the ones from~\cref{tab:qg3l-model-parameters}, apart from the time step, set to $\dt = \qty{3600}{\second}$ for all the models and the Coriolis parameters which were set to $f_0 = \qty{9.373}{\per\second}$ and $\beta = \qty{1.753}{\per\meter\per\second}$. Surface stream function anomaly is inferred from eNATL60's SSH and atmospheric pressures anomalies $p_{\mathrm{atm}}$, the latter being obtained from the Drakkar Forcing Set 5.2~\cite{dussin2016}. Anomalies are computed by removing its spatial average from the given field. Therefore, introducing the space-average operator ${\langle \cdot \rangle}_{XY}$, surface stream function anomaly $\Psi_{\mathrm{surf}}$ reads 
+Most parameters for all models are the exact same as the ones from~\cref{tab:qg3l-model-parameters}, apart from the time step, set to $\dt = \qty{3600}{\second}$ for all the models and the Coriolis parameters which were set to $f_0 = \qty{9.373e-5}{\per\second}$ and $\beta = \qty{1.753e-11}{\per\meter\per\second}$. For the present experiment, we decided not to include wind forcing in the model equations (that is, setting $\tau=0$ in~\cref{eq:generic-pv-rg-conservation}) as we could not retrieve a dataset for the wind-stress tensor at the surface of the ocean. Surface stream function anomaly is inferred from eNATL60's SSH and atmospheric pressures anomalies $p_{\mathrm{atm}}$, the latter being obtained from the Drakkar Forcing Set 5.2~\cite{dussin2016}. Anomalies are computed by removing its spatial average from the given field. Therefore, introducing the space-average operator ${\langle \cdot \rangle}_{XY}$, surface stream function anomaly $\Psi_{\mathrm{surf}}$ reads 
 \begin{equation}\label{def:sf-processing}
     \Psi_{\mathrm{surf}} = \frac{p_{\mathrm{atm}}}{f_0 \rho_0} + \frac{g}{f_0} SSH - \left(\frac{{\langle p_{\mathrm{atm}} \rangle}_{XY}}{f_0 \rho_0} + \frac{g}{f_0}{\langle SSH \rangle}_{XY}\right),
 \end{equation}
@@ -231,14 +231,14 @@ As the resulting stream function contain small-scale features, it is then smooth
     \end{center}
     \caption{Comparison of the control vector size for the different models in the eNATL60 experiment.}\label{tab:enatl60-control-vector-size}
 \end{table}
-Once again variational assimilation is conducted over 20-days periods and the quality of the reconstruction is assessed using stream function and velocity nRMSEs to compare reference fields to their reconstructed counterparts. Assimilation is conducted over 4 consecutive periods, during two different seasons, summer (July, August, September) and winter (January, February, March). Results are shown in~\cref{fig:enatl60-nrmse}. Velocity nRMSE is evaluated using surface zonal and meridional velocities from eNATL60 simulation as references.
+Once again, variational assimilation is conducted over four consecutive 20-day periods in both the summer of 2009 (July 1--20, July 21--August 9, August 10--29, and August 30--September 18) and the winter of 2010 (January 1--20, January 21--February 9, February 10--March 1, and March 2--21). Reconstruction quality is assessed by computing the normalized root-mean-square error (nRMSE) of the streamfunction and surface velocities (zonal and meridional components) against the reference fields from the eNATL60 simulation (\cref{fig:enatl60-nrmse}).
 \begin{figure}[h]
     \begin{center}
         \includegraphics[width=\textwidth]{enatl60_all_rmses.pdf}
     \end{center}
-    \caption{nRMSE on eNATL60 surface stream function (top row) and velocities (bottom row), averaged over 4 consecutive 20-days periods. Summer is displayed in the left column and winter in the right one. Models are identified by the line color, black for RG0, brown for RG-F and blue for RG-SI. Solid line represents the averaged over the 4 periods and the shaded area the empirical standard deviation. Y-axis is shared in each row.}\label{fig:enatl60-nrmse}
+    \caption{nRMSE on eNATL60 surface stream function (top row) and velocities (bottom row), averaged over 4 consecutive 20-day periods. Summer is displayed in the left column and winter in the right one. Models are identified by the line color, black for RG0, brown for RG-F and blue for RG-SI. Solid line represents the averaged over the 4 periods and the shaded area the empirical standard deviation. Y-axis is shared in each row.}\label{fig:enatl60-nrmse}
 \end{figure}
-Despite the complexity of the realistic flow, RG-SI is still able to reconstruct surface dynamics with precision. The stream function nRMSE averages at 0.13 (resp. 0.11) for summer (resp.\ winter), demonstrating the ability of the model in reconstructing surface stream function. Regarding velocity, nRMSE scores remain significant (see~\cref{tab:enatl60-nrmses}). Indeed, initial velocity retrieved from initial condition already conveys a significant error (around 0.2-0.25), reflecting the limitation of our method in emulating ageostrophic components or small-scale patterns of the surface flow that cannot be captured because of the horizontal resolution of the models.
+Despite the complexity of the realistic flow, RG-SI is still able to reconstruct surface dynamics with precision. The stream function nRMSE averages at 0.13 (resp. 0.11) for summer (resp.\ winter), demonstrating the ability of the model in reconstructing surface stream function. Regarding velocity, nRMSE scores remain substancial (see~\cref{tab:enatl60-nrmses}). Indeed, initial velocity retrieved from initial condition already conveys a substancial error (around 0.2-0.25), reflecting the limitation of our method in emulating ageostrophic components or small-scale patterns of the surface flow that cannot be captured because of the horizontal resolution of the models.
 \begin{table}[h]
     \begin{center}
         \begin{tabular}{clccc}
@@ -254,7 +254,7 @@ Despite the complexity of the realistic flow, RG-SI is still able to reconstruct
     \end{center}
     \caption{Averaged nRMSE values.}\label{tab:enatl60-nrmses}
 \end{table}
-Such results indicate that a great component of the error conducted by the RG model can be explained by a field advected by geostrophic flow (whether only the sublayer geostrophic stream function or a more complex field). Regardless of the season (summer or winter), RG-SI provides an improvement over the RG-F method and significantly decreases the error that was conducted by the RG0 model.
+Such results indicate that a great component of the error conducted by the RG model can be explained by a field advected by geostrophic flow (whether only the sublayer geostrophic stream function or a more complex field). Regardless of the season (summer or winter), RG-SI provides an improvement over the RG-F method and substancially decreases the error that was conducted by the RG0 model.
 
 The visual comparison of the surface vorticity field demonstrates the ability of the RG-SI method in reconstructing a realistic flow. An example of the vorticity fields is shown in~\cref{fig:enatl60-vorticity}. The overall comparison of the models show that RG-SI is able to reconstruct larger vortices, although its resolution prevents it from representing smaller ones. RG-SI also seems to outperform the other models in locating the larger vortices.
 \begin{figure}[h]

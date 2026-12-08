@@ -29,18 +29,18 @@ but such penalization was actually preventing the model from accurately reconstr
 Indeed, since small scales (large $k_i$) are expected to carry less energy, we increase the strength of the regularization for such scales following a 2 power law. Using this regularization has improved the RG-F reconstruction capacities while producing smoother fields. Relative weighting of the regularization cost function in comparison to the observation loss is then adjusted using the hyperparameter $\gamma$ as introduced in~\cref{def:RG-SI-reg}.
 
 
-\section{Projected three-layer QG sublayer stream function performances}
+\section{Projected three-layer QG sublayer stream function performance}
 
 \begin{figure}[h]
     \begin{center}
         \includegraphics[width=\textwidth]{qg3l_all_rmses_.pdf}
     \end{center}
-    \caption{nRMSE on surface stream function (top row) and velocities (bottom row), averaged over 12 20-days periods, each separated by 20 days, on Z1 (left) and Z2 (right). Standard RG-SI model is identified by the solid blue line, RG-SI with coefficient obtained through the projection of $\sf_2$ (from the reference three-layer QG model) onto the reduced order space is shown by the green line and RG-F by the brown one. Y-axis is shared by both panels.}\label{fig:qg3L-proj-rmses}
+    \caption{nRMSE on surface stream function (top row) and velocities (bottom row), averaged over 12 20-day periods, each separated by 20 days, on Z1 (left) and Z2 (right). Standard RG-SI model is identified by the solid blue line, RG-SI with coefficient obtained through the projection of $\sf_2$ (from the reference three-layer QG model) onto the reduced order space is shown by the green line and RG-F by the brown one. Y-axis is shared by both panels.}\label{fig:qg3L-proj-rmses}
 \end{figure}
 
 \begin{figure}[h]
     \begin{center}
         \includegraphics[width=\textwidth]{qg3l_Dt_psi2_rmses.pdf}
     \end{center}
-    \caption{nRMSE on material derivative of three-layer QG sublayer stream function (averaged over 12 20-days periods, each separated by 20 days) on Z1 (left) and Z2 (right). Standard RG-SI model is identified by the solid blue line whereas RG-SI with coefficient obtained through the projection of $\sf_2$ (from the reference three-layer QG model) onto the reduced order space is shown by the green line. Y-axis is shared by both panels.}\label{fig:qg3L-Dtpsi2-rmse}
+    \caption{nRMSE on material derivative of three-layer QG sublayer stream function (averaged over 12 20-day periods, each separated by 20 days) on Z1 (left) and Z2 (right). Standard RG-SI model is identified by the solid blue line whereas RG-SI with coefficient obtained through the projection of $\sf_2$ (from the reference three-layer QG model) onto the reduced order space is shown by the green line. Y-axis is shared by both panels.}\label{fig:qg3L-Dtpsi2-rmse}
 \end{figure}
