@@ -28,7 +28,7 @@ map ocean submesoscale energy cascade using generative DL to reconstruct kilomet
 
 ### Verdy et al 2026 (ESS)
 *SWOT observations constrain a 4d-var state estimate of the california current system* <br/>
-remains limited to ~70 km resolution (says Martin et al 2026). 
+4DVar with MITgcm (folowing ECCO methodology), california current calval crossover, 31 days time window. Effective constraint at scales as small as ∼70 km. 
 
 ### Martin et al 2025 (JAMES)
 *Generative Data Assimilation for Surface Ocean State Estimation From Multi‐Modal Satellite Observations* <br/>
