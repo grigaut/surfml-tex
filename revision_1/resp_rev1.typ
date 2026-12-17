@@ -3,13 +3,13 @@
 #set par(justify: true)
 #show title: set align(center)
 
-//#show ref: it => { // Comment to activate bibliography
-//  if query(it.target).len() > 0 {
-//    it
-//  } else {
-//    it.target
-//  }
-//}
+#show ref: it => { // Comment to activate bibliography
+  if query(it.target).len() > 0 {
+    it
+  } else {
+    it.target
+  }
+}
 
 #let todo(body) = { // je voudrais améliorer cela
   set text(red)
@@ -26,22 +26,26 @@
 }
 
 #title[Response to Associate Editor]
-The authors would like to thank the associate editor for providing very useful suggestion, which have led to a through rethinking of the scope of the manuscript and postioning with respect to the state-ofthe-art. Below are our point-by-point responses to the associate editor's comments.
+The authors would like to thank the associate editor for providing very useful suggestion, which have led to a through rethinking of the scope of the manuscript and positioning with respect to the state of the art. 
+Below are our point-by-point responses to the associate editor's comments.
 
 = General remarks
 #quest()[Overall, the authors are missing comparisons to their main competition in the space of estimating ocean surface currents. There are a wide variety of methods ranging from traditional DA with ocean general circulation models to more data-driven/physics hybrids, to newer approaches with AI/ML.
 
 The authors leave out key historical context of the development of ocean data assimilation and its interaction with the altimeter community and observation-driven products generated closer to the satellite user community. I'd like to see the introduction give a broader context of the evolution of ocean DA and how the ocean DA and altimeter communities interacted over that history in order to provide the context of why a product driven by assimilating a single satellite measurement type (sea surface height) is still a valuable enterprise.]
 
-#resp()[TODO]
+#resp()[The introduction has been largely remanufactured. 
+In cunjunction with a clarification of the scope of the reported study, we now position ourselves in the context of mapping surface ocean state key variables from altimeter observations, rather than general data assimilation for (3D plus time) ocean dynamics. ]
 
-#quest()[Overall, I'm curious why the authors choose QG. I assume the answer is cost, and a singular focus on the ocean surface - sea level and currents. However, the authors' chosen modeling approach also has deficiencies and breaks down away from very controlled settings. So further justification for the value of this approach could still really help the paper demonstrate its relevance today.]
+#quest()[Overall, I'm curious why the authors choose QG. I assume the answer is cost, and a singular focus on the ocean surface - sea level and currents. However, the authors' chosen modeling approach also has deficiencies and breaks down away from very controlled settings. So further justification for the value of this approach could still really help the paper demonstrate its relevance today.
 
-#resp()[TODO]
+However, there are also other hybrid data-driven/physics products that have been around for years as well that hare not mentioned here in context either, and it would be useful to describe those as well - OSCAR (https://www.esr.org/data-products/oscar/), GlobCurrent (https://www.copernicus.eu/en/globcurrent), and BOSC (https://scixplorer.org/abs/2022osts.confE.225C/abstract?fromADS=true&ads_compat=1)]
 
-#quest()[However, there are also other hybrid data-driven/physics products that have been around for years as well that hare not mentioned here in context either, and it would be useful to describe those as well - OSCAR (https://www.esr.org/data-products/oscar/), GlobCurrent (https://www.copernicus.eu/en/globcurrent), and BOSC (https://scixplorer.org/abs/2022osts.confE.225C/abstract?fromADS=true&ads_compat=1).]
-
-#resp()[TODO]
+#resp()[The choice of using QG is indeed guided by the focus on reconstructing surface dynamics, targeting scales corresponding to (small) mesoscale flows which are essentially balanced, with one strong advantage of QG being its simplicity and its reduced order (one prognostic variable). 
+We were also motivated by previous results (starting with @UbelmannEtAl2016, with the most recent implementation described in @LeGuillouEtAl2025), which use QG as a "dynamical interpolator" for altimetry data.
+In this context, using QG was introduced to improve the spatio-temporal mapping of SLA and surface currents using optimal interpolation technics, on which many products were (and are still) based on -- such as BOSC, OSCAR or GlobCurrent, which  essentially apply geostrophy on Sea Level Anomaly gridded products, combined with a simplified model for the near-inertial and Ekman dynamics.
+Using a QG model obviously discards application to equatorial dynamics, but to date, no other spatio-temporal mapping of surface variables using other methods has been reported -- although an implementation with a RSW model is under investigation (Le Guillou, personal communication).
+We have clarified this in the revised manuscript #todo()[lines]]
 
 #quest()[In terms of the method, the authors neglect some critical aspects of data assimilation - the prior is not simply a regularization, data assimilation is derived from Bayesian Inference and is inherently a cycled process, and the weak constraint formulation of 4D-Var is specifically designed to address model error. These points cannot be ignored and need to be incorporated into the approach if the authors wish to advance with the data assimilation claims.
 
@@ -49,7 +53,10 @@ Although the authors describe a DA approach, they ultimately freeze initial cond
 
 The point of DA is that there is error in all of the inputs, and we derive a sound and robust methodology to come to mathematically valid solutions given those uncertainties. I think it would significantly add to the manuscript to take this next step.]
 
-#resp()[TODO]
+#resp()[We do agree that we used the term "data assimilation" in a somewhat unconventional way, and that the proposed methodology can be seen as a parameter estimation problem. 
+In the process of clarifying the scope of the manuscript, we also curated this point. 
+In the meantime, however, and for the sake of generality, we also introduce additional tests wherein initial and boundary conditions are estimated, thus getting closer to a more standard 4Dvar formulation. 
+As the main focus of the paper is to show that mapping SLA and surface currents with a QG model can be improved using a physics-based error model, we do not which to pursue further the corresponding investigation, which would require a dedicated study to address the specification of error covariance, for one thing, as well as observation error.]
 
 #quest()[I recommend three large advances for publication: (1) expand to a real-data scenario and compare to competing products, (2) implement a proper weak constraint 4D-Var, (3) include the background prior for IC uncertainty or remove the data assimilation terminology from the manuscript altogether and simply call it model parameter estimation.]
 
