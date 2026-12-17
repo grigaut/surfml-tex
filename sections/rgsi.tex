@@ -85,15 +85,15 @@ By construction, this variable cannot be determined as precisely as the surface 
 One strategy to mitigate this issue (in addition to a reduced-order formulation introduced later in~\cref{sec:ROpsi2}) is to rely on an approximate conservation law, namely conservation of the lower layer PV.
 Following~\cref{def:pv-adv}, PV advection in the layer 2 reads
 \begin{equation}
-    \pdvt*{\pv_2} + \gradperp \sf_2 \cdot \grad \pv_2 = 0, 
-    \quad q_2 = \lap{\tilde{\sf}_2} - \frac{f_0^2}{H_2 g_2}\left(\tilde{\sf}_2 - \sf_1\right) + \frac{f_0^2}{H_2 g_3}\left(\sf_3 - \tilde{\sf}_2\right)
+    \pdvt{\pv_2} + \gradperp \sf_2 \cdot \grad \pv_2 = 0, 
+    \quad q_2 = \lap{\sf_2} - \frac{f_0^2}{H_2 g_2}\left(\sf_2 - \sf_1\right) + \frac{f_0^2}{H_2 g_3}\left(\sf_3 - \sf_2\right)
 \end{equation}
 Even if one knows the stream function in the first two layers ($\sf_1$ and $\sf_2$), the system of equation is not closed as the second layer is coupled to $\sf_3$ -- which remains unknown -- via the vortex stretching terms in the PV definition.
 We thus resort to a truncated sublayer PV definition (setting $\sf_3 = 0$) to obtain a proxy for $\pv_2$ and its evolution:
 \begin{equation}
-    \tilde{\pv}_2 = \lap{\tilde{\sf}_2} - \frac{f_0^2}{H_2 g_2}\left(\tilde{\sf}_2 - \sf_1\right).
+    \tilde{\pv}_2 = \lap{\tilde{\sf}_2} - \frac{f_0^2}{H_2} \left[\left( \frac{1}{g_2} + \frac{1}{g_3} \right)\tilde{\sf}_2 - \frac{1}{g_2}\sf_1\right].
 \end{equation}
-Since in our approach, $\sf_2$ will remain approximated, this equation will only be used in a weak sense to constrain the optimization process based on physical consideration (see below).
+Since in our approach $\tilde{\sf}_2$ is an approximation of $\sf_2$, this equation will only be used in a weak sense to constrain the optimization process based on physical consideration (see below).
 
 \subsubsection{Deformation radius correction}\label{sec:deformation-radius-correction}
 Other than the truncation error, incorrect model stratification parameters (the $H_i$ or the $g_i$) could result in mismatch in the surface flow dynamics. Since a key characteristic of the flow dynamics is first baroclinic deformation radius, in order to increase the robustness of our two-layer-like model, we wish to allow for adjustments of such radius. Given the diagonalization of the two-layer stretching matrix,
