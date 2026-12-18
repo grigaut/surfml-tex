@@ -13,7 +13,7 @@
 ### OI-based products for surface currents
 * globcurrent: Rio et al 2014, Rio 2015. see https://data.marine.copernicus.eu/product/MULTIOBS_GLO_PHY_UV_3D_MYNRT_015_003/description and copernicus myocean pro
 * OSCAR, Bonjean et al 2002. see https://www.esr.org/data-products/oscar/
-* BOSC, NOAAsee https://scixplorer.org/abs/2022osts.confE.225C/abstract (poster) 
+* BOSC, NOAA see https://scixplorer.org/abs/2022osts.confE.225C/abstract (poster) 
 
 ## Revue de biblio
 Pas lu / regardé: 4DVarNets (Beauchamp et al 2022 GMDD, Fablet et al 2024 JAMES) and a bunch of other papers
