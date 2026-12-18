@@ -11,21 +11,16 @@ Gaussian envelopes' standard deviations are chosen so that consecutive envelopes
 
 \section{RG-F implementation}\label{appendix:rg-f-implementation}
 
-RG-F's forcing is parameterized using a wavelet-like decomposition. Support functions span over different scales, both in time and space, and are built so that large spatial patterns are associated to large temporal patterns. Implementation is inspired from the methodology of~\cite{leguillou2025}. Wavelet functions are defined using cosine and sine functions, windowed using a Gaussian envelope (both in time and space). Since these cosine and sine functions are associated with different wave numbers, envelope widths are adjusted accordingly (standard deviation is computed from the inverse of the corresponding wave number). Lower frequency functions are thus windowed by broader envelopes.
+RG-F's forcing is parameterized using a Morlet-like wavelet decomposition. Support functions span over different scales, both in time and space, and are built so that large spatial patterns are associated to large temporal patterns. The implementation is inspired by the methodology of~\cite{leguillou2025}. In practice we use cosine and sine functions, windowed using a Gaussian envelope (both in time and space). Since these cosine and sine functions are associated with different wave numbers, envelope widths are adjusted accordingly (standard deviation is computed from the inverse of the corresponding wave number). Lower frequency functions are thus windowed by broader envelopes.
 
 Regarding the regularization, we penalize deviation from 0 for the forcing. Assuming that we have considered $N$ different scales, since each decomposition coefficient weight a single basis function, it can be matched to its corresponding scale. Regrouping the coefficient by similar scale yields $N$ sets of coefficients, $\left( \theta_1 \in \mathbb{R}^{M_1}, \dots, \theta_N \in \mathbb{R}^{M_N} \right)$. We have tried to equally penalize these coefficients by defining
-
 \begin{equation}
     \loss{reg}\left(\theta\right) = \sum_{i=1}^{N} {\lVert \theta_{i} \rVert}^2,
 \end{equation}
-
 but such penalization was actually preventing the model from accurately reconstructing the surface field. Indeed, forcing was either too strongly constrained and thus hardly able to improve the RG0 model, or too loosely constrained and producing small-scale-intensified fields that resulted in very noisy surface stream function reconstructions. To overcome this issue, we penalize the coefficients according to their scale. Hence, denoting $\left( k_1, \dots, k_N \right)$ the typical wave numbers of each scale, we penalize the decomposition coefficients using
-
-
 \begin{equation}
     \loss{reg}\left(\theta\right) = \sum_{i=1}^{N} {\left( \frac{k_i}{k_1} \right)}^{2}{\lVert \theta_{i} \rVert}^2.
 \end{equation}
-
 Indeed, since small scales (large $k_i$) are expected to carry less energy, we increase the strength of the regularization for such scales following a 2 power law. Using this regularization has improved the RG-F reconstruction capacities while producing smoother fields. Relative weighting of the regularization cost function in comparison to the observation loss is then adjusted using the hyperparameter $\gamma$ as introduced in~\cref{def:RG-SI-reg}.
 
 

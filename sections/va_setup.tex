@@ -3,11 +3,11 @@
 This section describes how the model presented above is implemented in a variational assimilation framework for inverting surface altimeter data, starting with a brief presentation of the cost function used, and followed by a description of the various modeling strategies applied to the RG-SI model.
 
 \subsection{General variational formulation}\label{sec:va}
-Provided a set of (partial) observations of the surface stream function $\left( \Psi_i \right)$ retrieved at times $\left( t_i \right)$, $i \in \{1, \dots, N\}$, we emulate the surface state using a model $\mathcal{M}_{\theta}$ (RG-SI for example), which depends on the control vector $\theta$. The latter may include any parameter the propagator dynamics depends on (initial and boundary conditions, model parameters\dots). Estimated states are then processed through the observation operator $\mathcal{H}$ in order to be compared to the observations. Finally, variational assimilation reduces to finding $\theta^\star$ such that it minimizes the discrepancy between the model and observations through a cost function gathering a time varying discrepancy term and a regularization term on the control vector:
+Provided a set of (partial) observations of the surface stream function $\left( \Psi(T_i) \right)$ retrieved at times $\left( T_i \right)$, $i \in \{1, \dots, N_{\mathrm{obs}}\}$, we emulate the surface state using a model $\mathcal{M}_{\theta}$ (RG-SI for example), which depends on the control vector $\theta$. The latter may include any parameter the propagator dynamics depends on (initial and boundary conditions, model parameters\dots). Estimated states are then processed through the observation operators $\mathcal{H}_i$ in order to be compared to the observations. Finally, variational assimilation reduces to finding $\theta^\star$ such that it minimizes the discrepancy between the model and observations through a cost function gathering a time varying discrepancy term and a regularization term on the control vector:
 
 
 \begin{equation}
-    \theta^\star = \arg \min_{\theta} \underbrace{\sum_{i=1}^{N}{\lVert \Psi_i - \mathcal{H}_i \circ \mathcal{M}_{\theta}\left( t_i\right)\rVert}^2_{\mat{R}^{-1}}}_{\displaystyle \loss{obs}\left(\theta\right)} + \underbrace{{\lVert \theta - \theta^b \rVert}^2_{\mat{B}^{-1}}\vphantom{\sum_{i=1}^{N}{\lVert \Psi_i - \mathcal{H}_i \circ \mathcal{M}_{\theta}\left( t_i\right)\rVert}^2_{\mat{R}^{-1}}}}_{\displaystyle \loss{reg}\left(\theta\right)} ,
+    \theta^\star = \arg \min_{\theta} \underbrace{\sum_{i=1}^{N_{\mathrm{obs}}}{\lVert \Psi(T_i) - {\mathcal{H}}_i \circ \mathcal{M}_{\theta}\left( T_i\right)\rVert}^2_{\mat{R}^{-1}}}_{\displaystyle \loss{obs}\left(\theta\right)} + \underbrace{{\lVert \theta - \theta^b \rVert}^2_{\mat{B}^{-1}}\vphantom{\sum_{i=1}^{N}{\lVert \Psi_i - \mathcal{H}_i \circ \mathcal{M}_{\theta}\left( T_i\right)\rVert}^2_{\mat{R}^{-1}}}}_{\displaystyle \loss{reg}\left(\theta\right)} ,
 \end{equation}
 
 where $\mat{R}$ and $\mat{B}$ are the observation error covariance and the background error covariance, respectively, whereas $\theta^b$ (called the background) is a prior estimate of the control vector. The background term $\loss{reg}$ regularizes the optimization problem by penalizing the deviation of $\theta$ from $\theta^b$.
@@ -36,22 +36,20 @@ We denote $E^T = \sum_{i=1}^{N_T} e^T_i$ and $E^{XY} = \sum_{i=1}^{N_{XY}} e^{XY
     \tilde{\sf}_2\left(t,x,y\right) = \frac{\sum_{i=1}^{N_T}\sum_{j=1}^{N_{XY}}  \theta_{i,j} e^T_{i}\left(t\right)e^{XY}_{j}\left(x,y\right)}{E^T\left(t\right) E^{XY}\left(x,y\right)},
 \end{equation}
 where the ${\left(\theta_{i,j}\right)} \in \mathbb{R}^{N_T \times N_{XY}}$ are coefficients inferred through cost function minimization. 
-
 This decomposition allows us to represent a smooth field while enabling the emergence of some rather small scale patterns.
 Additionally, we can easily restore the dynamics of a flow under the RG assumption by setting all coefficients to 0. 
 In the forthcoming, this will be the initial condition considered when instantiating the variational assimilation procedure.
 
 \subsubsection{Physics-based regularization}\label{sec:reg}
-Efficiency of the optimization is further improved by using a physics-based regularization based on an approximate form of the conservation of PV, as introduced in~\cref{sec:PV2reg}.
-The corresponding regularization term reads
+Efficiency of the optimization is further improved by using a physics-based regularization based on an approximate form of the conservation of PV, as introduced in~\cref{sec:PV2reg}. Let $\mathcal{C}$ denote the evaluation of the conservation of PV, which is written as a function of time and of $\theta$, the coefficients of the reduced-order formulation for $\tilde{\sf}_2$ (on which $\tilde{\pv}_2$ also depends),
 \begin{equation}
-    \loss{reg}\left(\sf_1, \tilde{\sf}_2\right) = {\left\lVert \pdvt{\tilde{\pv}_2} + \gradperp \tilde{\sf}_2 \cdot \grad \tilde{\pv}_2 \right\rVert}^2.
+    \mathcal{C}\left(t, \theta\right) = {\left\lVert \pdvt{\tilde{\pv}_2}\Big(t,\theta\Big) + \gradperp \tilde{\sf}_2(t,\theta) \cdot \grad \tilde{\pv}_2(t,\theta) \right\rVert}^2,
 \end{equation}
-The overall cost function is thus defined as
+We purposely decided to use the standard Euclidean norm for the regularization, relying on the dynamical operator applied to $\tilde{\sf}_2$ to implicitly induce error correlations. Denoting $N_{\mathrm{steps}}$ the total number of steps of the model, and $(t_k)$, $k \in \{1, \dots, N_{\mathrm{steps}}\}$ the times evaluated by the model, the overall cost function is finally defined as
 \begin{equation}\label{def:RG-SI-reg}
-    \loss \left(\tilde{\sf}_2\right) = \loss{obs}\left(\tilde{\sf}_2\right) + \gamma \loss{reg}\left(\tilde{\sf}_2\right),
+    \loss \left(\theta\right) = \sum_{i=1}^{N_{\mathrm{obs}}}{\lVert \Psi(T_i) - {\mathcal{H}}_i \circ \mathcal{M}_{\theta}\left( T_i\right)\rVert}^2_{\mat{R}^{-1}} + \gamma \sum_{k=1}^{N_{\mathrm{steps}}} \mathcal{C}\left(t_k, \theta\right),
 \end{equation}
-where $\gamma$ is a hyperparameter driving the relative importance of the regularization over the observation loss. 
+where $\gamma$ is a hyperparameter driving the relative importance of the regularization over the observation loss. We emphasize that, although observation loss is evaluated when observations are available (hence at the $T_i$), the regularization is evaluated at every step of the model (the $t_k$).
 
 Replacing the usual background state related regularization by this physics-based formulation is inspired by physics-informed neural networks (PINN) methodology~\cite{raissi2019} and PINN-derived data assimilation approaches which have proven the benefits of regularizing using physical constraint~\cite{ugur2025,oh2025}.
 
