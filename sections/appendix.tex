@@ -21,7 +21,7 @@ but such penalization was actually preventing the model from accurately reconstr
 \begin{equation}
     \loss{reg}\left(\theta\right) = \sum_{i=1}^{N} {\left( \frac{k_i}{k_1} \right)}^{2}{\lVert \theta_{i} \rVert}^2.
 \end{equation}
-Indeed, since small scales (large $k_i$) are expected to carry less energy, we increase the strength of the regularization for such scales following a 2 power law. Using this regularization has improved the RG-F reconstruction capacities while producing smoother fields. Relative weighting of the regularization cost function in comparison to the observation loss is then adjusted using the hyperparameter $\gamma$ as introduced in~\cref{def:RG-SI-reg}.
+Indeed, since small scales (large $k_i$) are expected to carry less energy, we increase the strength of the regularization for such scales following a 2 power law. Using this regularization has improved the RG-F reconstruction capacities while producing smoother fields. Relative weighting of the regularization cost function in comparison to the observation loss is then adjusted using the hyperparameter $\gamma$ as introduced in~\cref{def:RG-SI-loss}.
 
 
 \section{Projected three-layer QG sublayer stream function performance}
@@ -39,3 +39,170 @@ Indeed, since small scales (large $k_i$) are expected to carry less energy, we i
     \end{center}
     \caption{nRMSE on material derivative of three-layer QG sublayer stream function (averaged over 12 20-day periods, each separated by 20 days) on Z1 (left) and Z2 (right). Standard RG-SI model is identified by the solid blue line whereas RG-SI with coefficient obtained through the projection of $\sf_2$ (from the reference three-layer QG model) onto the reduced order space is shown by the green line. Y-axis is shared by both panels.}\label{fig:qg3L-Dtpsi2-rmse}
 \end{figure}
+
+\section{Hyperparameter search}
+
+In the following we detail results obtained after a hyperparameter search on the value of $\gamma$ (as introduced in~\cref{def:RG-SI-loss}).
+
+\subsection{QG3L experiment}
+
+\subsection{eNATL60 experiment}
+Regarding the RG-SI model, we have tested multiple values for $\gamma$, firstly with two different dynamical regularizations and then with a standard background regularization.
+\begin{table}[H]
+    \begin{center}
+        \begin{tabular}{cclccccc}
+            & & Values of $\gamma$ & $10^{-6}$ & $10^{-5}$ & $10^{-4}$ & $10^{-3}$ & $10^{-2}$ \\
+            \savehline
+                \multirow{4}{*}{\rotatebox{90}{RG-SI}}
+                    & \multirow{2}{*}{nRMSE} & Summer & 0.113 & \bf{0.110} & 0.113 & 0.114 & 0.136 \\
+                    & & Winter & X & X & \bf{0.109} & 0.115 & 0.131 \\
+                % \addlinespace
+                    & \multirow{2}{*}{$\mathrm{nRMSE}_{\mathrm{vel}}$} & Summer & 0.390 & \bf{0.382} & \bf{0.382} & 0.385 & 0.422 \\
+                    & & Winter &  X & X & \bf{0.423} & 0.430 & 0.458  \\
+            \savehline
+                \multirow{4}{*}{\rotatebox{90}{RG-SI-LAP}}
+                    & \multirow{2}{*}{nRMSE} & Summer & 0.115 & 0.113 & \bf{0.109} & 0.120 & 0.144 \\
+                    & & Winter & 0.116 & 0.113 & \bf{0.111} & 0.124 & 0.133 \\
+                % \addlinespace
+                    & \multirow{2}{*}{$\mathrm{nRMSE}_{\mathrm{vel}}$} & Summer & 0.393 & 0.388 & \bf{0.381} & 0.399 & 0.435 \\
+                    & & Winter & 0.442 & 0.436 & \bf{0.427} & 0.440 & 0.455  \\
+            \savehline \\
+        \end{tabular}
+    \end{center}
+    \caption{Hyperparameter search.}
+\end{table}
+\begin{table}[H]
+    \begin{center}
+        \begin{tabular}{cclccccc}
+            & & Values of $\gamma$ & $10^{-1}$ & $10^{0}$ & $10^{1}$ & $10^{2}$ & $10^{3}$ \\
+            \savehline
+                \multirow{4}{*}{\rotatebox{90}{RG-SI-BKG}}
+                    & \multirow{2}{*}{nRMSE} & Summer & 0.117 & 0.119 & \bf{0.116} & 0.118 & 0.149 \\
+                    & & Winter & 0.137 & 0.111 & \bf{0.106} & 0.107 & 0.131 \\
+                % \addlinespace
+                    & \multirow{2}{*}{$\mathrm{nRMSE}_{\mathrm{vel}}$} & Summer & 0.397 & 0.395 & \bf{0.385} & 0.398 & 0.444 \\
+                    & & Winter & 0.449 & 0.427 & \bf{0.425} & \bf{0.425} & 0.429  \\
+            \savehline \\
+        \end{tabular}
+    \end{center}
+    \caption{Hyperparameter search.}
+\end{table}
+% \begin{table}[H]
+%     \begin{center}
+%         \begin{tabular}{cclccccc}
+%             & & Values of $\gamma$ & $10^{-6}$ & $10^{-5}$ & $10^{-4}$ & $10^{-3}$ & $10^{-2}$ \\
+%             \savehline
+%                 \multirow{4}{*}{\rotatebox{90}{RG-SI}}
+%                     & \multirow{2}{*}{nRMSE} & Summer & \bf{0.11} & \bf{0.11} & \bf{0.11} & \bf{0.11} & 0.14 \\
+%                     & & Winter & X & X & \bf{0.11} & 0.12 & 0.13 \\
+%                 % \addlinespace
+%                     & \multirow{2}{*}{$\mathrm{nRMSE}_{\mathrm{vel}}$} & Summer & 0.40 & \bf{0.39} & \bf{0.39} & \bf{0.39} & 0.42 \\
+%                     & & Winter &  X & X & \bf{0.42} & 0.43 & 0.46  \\
+%             \savehline
+%                 \multirow{4}{*}{\rotatebox{90}{RG-SI-LAP}}
+%                     & \multirow{2}{*}{nRMSE} & Summer & 0.12 & \bf{0.11} & \bf{0.11} & 0.12 & 0.14 \\
+%                     & & Winter & 0.12 & \bf{0.11} & \bf{0.11} & 0.12 & 0.13 \\
+%                 % \addlinespace
+%                     & \multirow{2}{*}{$\mathrm{nRMSE}_{\mathrm{vel}}$} & Summer & 0.40 & 0.39 & \bf{0.38} & 0.40 & 0.43 \\
+%                     & & Winter & 0.44 & 0.44 & \bf{0.43} & 0.44 & 0.46  \\
+%             \savehline \\
+%         \end{tabular}
+%     \end{center}
+%     \caption{Hyperparameter search.}
+% \end{table}
+% \begin{table}[H]
+%     \begin{center}
+%         \begin{tabular}{cclccccc}
+%             & & Values of $\gamma$ & $10^{-1}$ & $10^{0}$ & $10^{1}$ & $10^{2}$ & $10^{3}$ \\
+%             \savehline
+%                 \multirow{4}{*}{\rotatebox{90}{RG-SI-BKG}}
+%                     & \multirow{2}{*}{nRMSE} & Summer & \bf{0.12} & \bf{0.12} & \bf{0.12} & \bf{0.12} & 0.150 \\
+%                     & & Winter & 0.14 & \bf{0.11} & \bf{0.11} & \bf{0.11} & 0.13 \\
+%                 % \addlinespace
+%                     & \multirow{2}{*}{$\mathrm{nRMSE}_{\mathrm{vel}}$} & Summer & 0.40 & 0.40 & \bf{0.39} & 0.40 & 0.44 \\
+%                     & & Winter & 0.45 & \bf{0.43} & \bf{0.43} & \bf{0.43} & \bf{0.43}  \\
+%             \savehline \\
+%         \end{tabular}
+%     \end{center}
+%     \caption{Hyperparameter search.}
+% \end{table}
+\subsection{eNATL60 experiment with sparse observations}
+\begin{table}[H]
+    \begin{center}
+        \begin{tabular}{cclccccc}
+            & & Values of $\gamma$ & $10^{-6}$ & $10^{-5}$ & $10^{-4}$ & $10^{-3}$ & $10^{-2}$ \\
+            \savehline
+                \multirow{4}{*}{\rotatebox{90}{RG-SI}}
+                    & \multirow{2}{*}{nRMSE} & Summer & 0.312 & 0.303 & 0.299 & \bf{0.293} & 0.340 \\
+                    & & Winter & 0.339 & 0.329 & 0.297 & \bf{0.284} & 0.286 \\
+                % \addlinespace
+                    & \multirow{2}{*}{$\mathrm{nRMSE}_{\mathrm{vel}}$} & Summer & 0.698 & 0.674 & \bf{0.645} & 0.652 & 0.705 \\
+                    & & Winter & 0.708 & 0.702 & 0.655 & \bf{0.640} & 0.643  \\
+            \savehline
+                \multirow{4}{*}{\rotatebox{90}{RG-SI-LAP}}
+                    & \multirow{2}{*}{nRMSE} & Summer & 0.321 & 0.327 & \bf{0.289} & 0.314 & 0.358 \\
+                    & & Winter & 0.338 & 0.334 & 0.330 & \bf{0.315} & 0.318 \\
+                % \addlinespace
+                    & \multirow{2}{*}{$\mathrm{nRMSE}_{\mathrm{vel}}$} & Summer & 0.713 & 0.719 & \bf{0.654} & 0.655 & 0.705 \\
+                    & & Winter & 0.711 & 0.714 & 0.704 & \bf{0.665} & 0.669  \\
+            \savehline \\
+        \end{tabular}
+    \end{center}
+    \caption{Hyperparameter search.}
+\end{table}
+\begin{table}[H]
+    \begin{center}
+        \begin{tabular}{cclccccc}
+            & & Values of $\gamma$ & $10^{-1}$ & $10^{0}$ & $10^{1}$ & $10^{2}$ & $10^{3}$ \\
+            \savehline
+                \multirow{4}{*}{\rotatebox{90}{RG-SI-BKG}}
+                    & \multirow{2}{*}{nRMSE} & Summer & \bf{0.321} & 0.328 & 0.326 & X & X \\
+                    & & Winter & 0.359 & 0.339 & \bf{0.308} & X & X \\
+                % \addlinespace
+                    & \multirow{2}{*}{$\mathrm{nRMSE}_{\mathrm{vel}}$} & Summer & 0.712 & 0.715 & \bf{0.706} & X & X \\
+                    & & Winter & 0.743 & 0.719 & \bf{0.691} & X & X  \\
+            \savehline \\
+        \end{tabular}
+    \end{center}
+    \caption{Hyperparameter search.}
+\end{table}
+
+% \begin{table}[H]
+%     \begin{center}
+%         \begin{tabular}{cclccccc}
+%             & & Values of $\gamma$ & $10^{-6}$ & $10^{-5}$ & $10^{-4}$ & $10^{-3}$ & $10^{-2}$ \\
+%             \savehline
+%                 \multirow{4}{*}{\rotatebox{90}{RG-SI}}
+%                     & \multirow{2}{*}{nRMSE} & Summer & 0.31 & 0.30 & 0.30 & \bf{0.29} & 0.34 \\
+%                     & & Winter & 0.34 & 0.33 & 0.30 & \bf{0.28} & 0.29 \\
+%                 % \addlinespace
+%                     & \multirow{2}{*}{$\mathrm{nRMSE}_{\mathrm{vel}}$} & Summer & 0.70 & 0.67 & \bf{0.65} & \bf{0.65} & 0.70 \\
+%                     & & Winter & 0.71 & 0.70 & 0.66 & \bf{0.64} & \bf{0.64}  \\
+%             \savehline
+%                 \multirow{4}{*}{\rotatebox{90}{RG-SI-LAP}}
+%                     & \multirow{2}{*}{nRMSE} & Summer & 0.32 & 0.33 & \bf{0.29} & 0.31 & 0.36 \\
+%                     & & Winter & 0.34 & 0.33 & 0.33 & \bf{0.32} & \bf{0.32} \\
+%                 % \addlinespace
+%                     & \multirow{2}{*}{$\mathrm{nRMSE}_{\mathrm{vel}}$} & Summer & 0.71 & 0.72 & \bf{0.65} & 0.66 & 0.71 \\
+%                     & & Winter & 0.71 & 0.71 & 0.70 & \bf{0.67} & \bf{0.67}  \\
+%             \savehline \\
+%         \end{tabular}
+%     \end{center}
+%     \caption{Hyperparameter search.}
+% \end{table}
+% \begin{table}[H]
+%     \begin{center}
+%         \begin{tabular}{cclccccc}
+%             & & Values of $\gamma$ & $10^{-1}$ & $10^{0}$ & $10^{1}$ & $10^{2}$ & $10^{3}$ \\
+%             \savehline
+%                 \multirow{4}{*}{\rotatebox{90}{RG-SI-BKG}}
+%                     & \multirow{2}{*}{nRMSE} & Summer & \bf{0.32} & 0.33 & 0.33 & X & X \\
+%                     & & Winter & 0.36 & 0.34 & \bf{0.31} & X & X \\
+%                 % \addlinespace
+%                     & \multirow{2}{*}{$\mathrm{nRMSE}_{\mathrm{vel}}$} & Summer & \bf{0.71} & 0.72 & \bf{0.71} & X & X \\
+%                     & & Winter & 0.74 & 0.72 & \bf{0.69} & X & X  \\
+%             \savehline \\
+%         \end{tabular}
+%     \end{center}
+%     \caption{Hyperparameter search.}
+% \end{table}

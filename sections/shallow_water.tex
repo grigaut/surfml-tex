@@ -1,0 +1,36 @@
+\section{Extension to the Shallow Water framework}
+
+As is the QG framework, the Shallow-Water (SW) framework is a simplification of the 3D, continuous primitive equations. However, it is built upon less restrictive assumptions. Indeed, the SW framework does not filter out inertial oscillations and is valid across all latitudes. As in~\cref{sec:multilayer-qg-theory}, we consider a $n$ layer system. We denote
+
+\begin{itemize}
+    \item $\vect{u}$ the zonal velocity vector,
+    \item $\vect{v}$ the meridional velocity vector,
+    \item $\vect{h}$ the layer thickness vector,
+    \item $\vect{\rho}$ the layer density vector,
+    \item $\vect{\eta}$ the layer height anomaly vector,
+    \item $\vect{H}$ the layer reference thickness vector.
+\end{itemize}
+
+The surface layer equations in the multilayer SW framework~\cite{vallis1996} reads
+
+\begin{eqnarray}
+    \Dt{u_1} - fv_1 & = & -g \pdvx{\eta_1}, \\
+    \Dt{v_1} + fu_1 & = & -g \pdvy{\eta_1}, \\
+    \Dt{h_1} + h_1\left( \pdvx{u_1} + \pdvy{v_1} \right) & = & 0.
+\end{eqnarray}
+
+However, the layer thickness can not be directly inferred from satellite-measurement. We thus decide to decompose the surface layer thickness using the surface and subsurface layer height anomalies, yielding
+
+\begin{equation}
+    h_1 = \eta_1 + H_1 - \eta_2,
+\end{equation}
+
+thus leading to
+
+\begin{eqnarray}
+    \Dt{u_1} - fv_1 & = & -g \pdvx{\eta_1}, \\
+    \Dt{v_1} + fu_1 & = & -g \pdvy{\eta_1}, \\
+    \Dt{\eta_1} + \left( \eta_1 + H_1 \right)\left( \pdvx{u_1} + \pdvy{v_1} \right) & = & \Dt{\eta_2} + \eta_2\left( \pdvx{u_1} + \pdvy{v_1} \right).
+\end{eqnarray}
+
+Hence, provided we can properly emulate $\eta_2$ and have a correct estimation of $H_1$ (along with correct estimation of the initial condition of the prognostic variables, $u_1$, $v_1$ and $\eta_1$), we can reproduce the surface current dynamics using this system of equations. As with the RG-SI framework, this formulation helps retrieve insights on the structure of the error that inherently comes with the model's underlying assumptions.

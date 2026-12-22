@@ -46,8 +46,8 @@ Efficiency of the optimization is further improved by using a physics-based regu
     \mathcal{C}\left(t, \theta\right) = {\left\lVert \pdvt{\tilde{\pv}_2}\Big(t,\theta\Big) + \gradperp \tilde{\sf}_2(t,\theta) \cdot \grad \tilde{\pv}_2(t,\theta) \right\rVert}^2,
 \end{equation}
 We purposely decided to use the standard Euclidean norm for the regularization, relying on the dynamical operator applied to $\tilde{\sf}_2$ to implicitly induce error correlations. Denoting $N_{\mathrm{steps}}$ the total number of steps of the model, and $(t_k)$, $k \in \{1, \dots, N_{\mathrm{steps}}\}$ the times evaluated by the model, the overall cost function is finally defined as
-\begin{equation}\label{def:RG-SI-reg}
-    \loss \left(\theta\right) = \sum_{i=1}^{N_{\mathrm{obs}}}{\lVert \Psi(T_i) - {\mathcal{H}}_i \circ \mathcal{M}_{\theta}\left( T_i\right)\rVert}^2_{\mat{R}^{-1}} + \gamma \sum_{k=1}^{N_{\mathrm{steps}}} \mathcal{C}\left(t_k, \theta\right),
+\begin{equation}\label{def:RG-SI-loss}
+    \loss \left(\theta\right) = \underbrace{\sum_{i=1}^{N_{\mathrm{obs}}}{\lVert \Psi(T_i) - {\mathcal{H}}_i \circ \mathcal{M}_{\theta}\left( T_i\right)\rVert}^2_{\mat{R}^{-1}}}_{\loss{obs}\left(\theta\right)} + \gamma \underbrace{\sum_{k=1}^{N_{\mathrm{steps}}} \mathcal{C}\left(t_k, \theta\right)}_{\loss{dyn}\left(\theta\right)},
 \end{equation}
 where $\gamma$ is a hyperparameter driving the relative importance of the regularization over the observation loss. We emphasize that, although observation loss is evaluated when observations are available (hence at the $T_i$), the regularization is evaluated at every step of the model (the $t_k$).
 
