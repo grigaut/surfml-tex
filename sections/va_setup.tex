@@ -49,7 +49,7 @@ We purposely decided to use the standard Euclidean norm for the regularization, 
 \begin{equation}\label{def:RG-SI-loss}
     \loss \left(\theta\right) = \underbrace{\sum_{i=1}^{N_{\mathrm{obs}}}{\lVert \Psi(T_i) - {\mathcal{H}}_i \circ \mathcal{M}_{\theta}\left( T_i\right)\rVert}^2_{\mat{R}^{-1}}}_{\loss{obs}\left(\theta\right)} + \gamma \underbrace{\sum_{k=1}^{N_{\mathrm{steps}}} \mathcal{C}\left(t_k, \theta\right)}_{\loss{dyn}\left(\theta\right)},
 \end{equation}
-where $\gamma$ is a hyperparameter driving the relative importance of the regularization over the observation loss. We emphasize that, although observation loss is evaluated when observations are available (hence at the $T_i$), the regularization is evaluated at every step of the model (the $t_k$).
+where $\gamma$ is a hyperparameter driving the relative importance of the regularization over the observation loss. We emphasize that, although observation loss is evaluated when observations are available (represented by the $T_i$), the regularization is evaluated at every step of the model (the $t_k$).
 
 Replacing the usual background state related regularization by this physics-based formulation is inspired by physics-informed neural networks (PINN) methodology~\cite{raissi2019} and PINN-derived data assimilation approaches which have proven the benefits of regularizing using physical constraint~\cite{ugur2025,oh2025}.
 
@@ -59,18 +59,19 @@ It is worth emphasizing that introducing this regularization does not strictly e
 
 \subsubsection{Other regularizations investigated}
 
-We also tried regularizing the optimization problem through a penalization of the Laplacian of the emulated field
+To pinpoint the added value or the proposed regularization, we tried different strategies for the regularization term. Following the standard 4Dvar framework, we introduce a background regularization, $\loss{bkg}$, which, in the absence of any prior falls back to penalizing the amplitude of the emulated field, 
 
-\begin{equation}
-    \loss{lap}\left(\theta\right) = \sum_{k=1}^{N_{\mathrm{steps}}}{\left\lVert \lap \tilde{\sf}_2\left(t_k,\theta\right)\right\rVert}^2,
+\begin{equation}\label{def:bkg-reg}
+    \loss{bkg}\left(\theta\right) = {\left\lVert \theta \right\rVert}^2,
 \end{equation}
 
-or by penalizing the emulated flow amplitude
+Additionally, we implemented a regularization that penalizes the Laplacian of the emulated, which we denoted $\loss{lap}$,
 
-\begin{equation}
-    \loss{bkg}\left(\theta\right) = {\left\lVert \theta \right\rVert}^2.
+\begin{equation}\label{def:lap-reg}
+    \loss{lap}\left(\theta\right) = \sum_{k=1}^{N_{\mathrm{steps}}}{\left\lVert \lap \tilde{\sf}_2\left(t_k,\theta\right)\right\rVert}^2.
 \end{equation}
 
+The corresponding loss function can be obtained by replacing $\loss{dyn}$ either by $\loss{bkg}$ or $\loss{lap}$ in~\cref{def:RG-SI-loss}.
 
 \subsection{Numerical implementation}
 The QG models described above, both one layer and multilayer, were implemented in Pytorch following the code of~\citeA{thiry2024} (extended to withstand non-zero boundary conditions). The corresponding Python code is available at \url{https://github.com/grigaut/qgsw/}.

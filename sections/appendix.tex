@@ -46,8 +46,8 @@ In the following we detail results obtained after a hyperparameter search on the
 
 \subsection{QG3L experiment}
 
-\subsection{eNATL60 experiment}
-Regarding the RG-SI model, we have tested multiple values for $\gamma$, firstly with two different dynamical regularizations and then with a standard background regularization.
+\subsection{eNATL60 experiment}\label{appendix:enatl60-hyperparam}
+Regarding the RG-SI model, we have tested multiple values for $\gamma$, firstly with the "QG" dynamical regularization (as introduced in~\cref{def:RG-SI-loss}), the "Laplacian" regularization (introduced in~\cref{def:lap-reg}) and then with a standard background regularization (introduced in~\cref{def:bkg-reg}), respectively referred to as RG-SI, RG-SI-LAP and RG-SI-BKG. The results are detailed in~\cref{tab:hyperparam-search} and~\cref{tab:hyperparam-search-bkg}.
 \begin{table}[H]
     \begin{center}
         \begin{tabular}{cclccccc}
@@ -69,7 +69,7 @@ Regarding the RG-SI model, we have tested multiple values for $\gamma$, firstly 
             \savehline \\
         \end{tabular}
     \end{center}
-    \caption{Hyperparameter search.}
+    \caption{Hyperparameter search.}\label{tab:hyperparam-search}
 \end{table}
 \begin{table}[H]
     \begin{center}
@@ -85,7 +85,7 @@ Regarding the RG-SI model, we have tested multiple values for $\gamma$, firstly 
             \savehline \\
         \end{tabular}
     \end{center}
-    \caption{Hyperparameter search.}
+    \caption{Hyperparameter search.}\label{tab:hyperparam-search-bkg}
 \end{table}
 % \begin{table}[H]
 %     \begin{center}
@@ -108,7 +108,7 @@ Regarding the RG-SI model, we have tested multiple values for $\gamma$, firstly 
 %             \savehline \\
 %         \end{tabular}
 %     \end{center}
-%     \caption{Hyperparameter search.}
+%     \caption{Hyperparameter search.}\label{tab:hyperparam-search}
 % \end{table}
 % \begin{table}[H]
 %     \begin{center}
@@ -124,9 +124,12 @@ Regarding the RG-SI model, we have tested multiple values for $\gamma$, firstly 
 %             \savehline \\
 %         \end{tabular}
 %     \end{center}
-%     \caption{Hyperparameter search.}
+%     \caption{Hyperparameter search.}\label{tab:hyperparam-search-bkg}
 % \end{table}
 \subsection{eNATL60 experiment with sparse observations}
+
+We conducted the same hyperparameter search described in~\cref{appendix:enatl60-hyperparam} in the case of the sparse observation setup described in~\cref{sec:enatl60-sparse-obs}. Results are detailed in~\cref{tab:hyperparam-search-sparse} and~\cref{tab:hyperparam-search-sparse-bkg}.
+
 \begin{table}[H]
     \begin{center}
         \begin{tabular}{cclccccc}
@@ -148,7 +151,7 @@ Regarding the RG-SI model, we have tested multiple values for $\gamma$, firstly 
             \savehline \\
         \end{tabular}
     \end{center}
-    \caption{Hyperparameter search.}
+    \caption{Hyperparameter search.}\label{tab:hyperparam-search-sparse}
 \end{table}
 \begin{table}[H]
     \begin{center}
@@ -164,7 +167,7 @@ Regarding the RG-SI model, we have tested multiple values for $\gamma$, firstly 
             \savehline \\
         \end{tabular}
     \end{center}
-    \caption{Hyperparameter search.}
+    \caption{Hyperparameter search.}\label{tab:hyperparam-search-sparse-bkg}
 \end{table}
 
 % \begin{table}[H]
@@ -188,7 +191,7 @@ Regarding the RG-SI model, we have tested multiple values for $\gamma$, firstly 
 %             \savehline \\
 %         \end{tabular}
 %     \end{center}
-%     \caption{Hyperparameter search.}
+%     \caption{Hyperparameter search.}\label{tab:hyperparam-search-sparse}
 % \end{table}
 % \begin{table}[H]
 %     \begin{center}
@@ -204,5 +207,5 @@ Regarding the RG-SI model, we have tested multiple values for $\gamma$, firstly 
 %             \savehline \\
 %         \end{tabular}
 %     \end{center}
-%     \caption{Hyperparameter search.}
+%     \caption{Hyperparameter search.}\label{tab:hyperparam-search-sparse-bkg}
 % \end{table}
