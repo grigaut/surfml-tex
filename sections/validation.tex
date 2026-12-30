@@ -1,7 +1,7 @@
 
 \section{Method validation}\label{sec:method-validation}
 
-We have considered two observing system simulation experiment (OSSE) validation experiments. In the first one, we have set a double-gyre experiment using a three-layer QG model (QG3L). The reconstruction error from the RG model is mostly explained by the truncation of the QG equations. The second validation experiment uses reference surface fields from the high-resolution, realistic simulation eNATL60 simulation~\cite{brodeau2020}, which is based on NEMO~\cite{madec2024} and includes realistic forcings and bathymetry. This experiment investigates the capability of our model in depicting a flow that present ageostrophic, complex and rich dynamical features.
+We have considered two observing system simulation experiment (OSSE) validation experiments. In the first one, we have set a double-gyre experiment using a three-layer QG model (QG3L). The reconstruction error from the RG model is mostly explained by the truncation of the QG equations. The second validation experiment uses reference surface fields from the high-resolution, realistic simulation eNATL60 simulation~\cite{brodeau2020}, which is based on NEMO~\cite{madec2024} and includes realistic forcings and bathymetry. This experiment investigates the capability of our model in depicting a flow that presents ageostrophic, complex and rich dynamical features.
 
 \subsection{Configuration of OSSEs}
 
@@ -13,10 +13,10 @@ In both experiments, observations are drawn from the surface using an OSSE that 
     \begin{center}
         \includegraphics[width=0.95\textwidth]{satellite_track.pdf}
     \end{center}
-    \caption{Example of simulated satellite track over the surface (surface fields extracted from a QG3L double-gyre simulation). Last panel shows how many times has a pixel been observed over the 20-day period.}\label{fig:satellite-track}
+    \caption{Example of simulated satellite track over the surface (surface fields extracted from a QG3L double-gyre simulation). Last panel shows how many times a pixel has been observed over the 20-day period.}\label{fig:satellite-track}
 \end{figure}
 
-Assimilation is conducted on 20 days-long periods. Over these periods, satellite passages are simulated and, when a track spans over the considered domain, observation loss is evaluated using the collected data. For the present study, the observation-error covariance matrix $\mat{R}$ is set diagonal, following~\citeA{leguillou2025}. Regarding the RG-SI model, regularization cost function is computed at every time step. Details on the implementation of the RG-F forcing and regularization are given in~\ref{appendix:rg-f-implementation}.
+Assimilation is conducted on 20 day-long periods. Over these periods, satellite passages are simulated and, when a track spans over the considered domain, observation loss is evaluated using the collected data. For the present study, the observation-error covariance matrix $\mat{R}$ is set diagonal, following~\citeA{leguillou2025}. Regarding the RG-SI model, regularization cost function is computed at every time step. Details on the implementation of the RG-F forcing and regularization are given in~\ref{appendix:rg-f-implementation}.
 
 During the variational assimilation process, all parameterized fields are instantiated at 0. Therefore, RG-SI's initial observation loss is the exact same as the RG0 one since the bottom layer appears to be at rest. Optimization was stopped after 200 iterations as longer optimization did not yield any substantial improvement in the cost function for each of the models.
 
@@ -103,6 +103,12 @@ where $F$ represents the additional forcing that depends on the framework,
     F_{\mathrm{RG-SI}} & = & f_0^2 \tilde{\mat{A}}_{1,2}\Dt{\tilde{\sf}_2}.
 \end{eqnarray}
 
+Regarding the cost function, we follow the expression from~\cref{def:4D-var-loss} and we drop the $\loss{icbc}$ component and reduce $\Theta$ to $\theta$ to retrieve
+\begin{equation}\label{def:no-icbc-cost}
+    \loss \left(\theta\right) = \loss{obs}\left(\theta\right) + \gamma \loss{for}\left(\theta\right).
+\end{equation}
+We set $\loss{for}$ either to $\loss{QG}$, $\loss{lap}$ or $\loss{bkg}$ for the RG-SI framework (see~\cref{sec:forward-model} for regularization definitions). Regarding the RG-F framework, the associated model error covariance is such that small-scale features undergo a stronger penalization, as described in~\cref{appendix:rg-f-implementation}.
+
 Both RG-F and RG-SI regularizations are scaled through a hyperparameter ($\gamma$). The value of $\gamma$ has been taken constant over all areas and assimilation periods. Regarding RG-SI, its value has been fitted so that regularization cost function on first assimilation step was around 1\%-1‰ of the observation loss in all areas and periods. Therefore, the cost function is dominated by the observation error at first, which is then reduced in priority. Regarding RG-F, the value $\gamma$ has been empirically chosen so that the model performs as best as possible while not displaying non-physical small-scale artefacts in the reconstructed fields (which it tends to do in the absence of regularization).
 
 \subsubsection{Surface stream function reconstruction evaluation}
@@ -113,7 +119,7 @@ Performance was assessed over 12 20-day periods, each separated by 20 days. For 
     \begin{center}
         \includegraphics[width=\textwidth]{qg3l_all_rmses.pdf}
     \end{center}
-    \caption{nRMSE on three-layer QG surface stream function (top row) and velocities (bottom row), averaged over 12 20-day periods, each separated by 20 days, on Z1 (left) and Z2 (right). Lines represent the nRMSE average and the shaded area the standard deviation. Models are identified by the line color, black for RG0, brown for RG-F and blue for RG-SI. The dashed line represents non-regularized RG-SI (hence $\gamma = 0$ in~\cref{def:RG-SI-loss}). Y-axis is shared in each row.}\label{fig:qg3L-nrmses}
+    \caption{nRMSE on three-layer QG surface stream function (top row) and velocities (bottom row), averaged over 12 20-day periods, each separated by 20 days, on Z1 (left) and Z2 (right). Lines represent the nRMSE average and the shaded area the standard deviation. Models are identified by the line color, black for RG0, brown for RG-F and blue for RG-SI. The dashed line represents non-regularized RG-SI (hence $\gamma = 0$ in~\cref{def:no-icbc-cost}). Y-axis is shared in each row.}\label{fig:qg3L-nrmses}
 \end{figure}
 
 The RG-SI method is able to reconstruct the surface stream function with high fidelity (averaged nRMSE on Z1 is about 0.029 and about 0.016 on Z2 as detailed in~\cref{tab:qg3l-nrmses}) along with its gradient (providing the velocity). The introduction of the regularization, not only allows the variational problem to be well constrained, but also halves the average nRMSE over both zones. Looking at the velocity errors, especially in Z2, it also clearly improves the reconstruction of the stream function gradient. In all four panels we also see that the regularization flattens the nRMSE, suggesting that it helps to constrain the model when observations are sparse.
@@ -150,9 +156,9 @@ The visual comparison of vorticity fields shows almost identical fields. An exam
 A careful comparison of regularized (second column) and non-regularized (third column) vorticity fields obtained with the RG-SI framework shows that the regularization improves small scale reconstruction with the visible result of a smoothed out vorticity field.
 
 
-\subsubsection{Estimation of the sublayer stream function}
+\subsubsection{Estimation of the subsurface layer stream function}
 
-As the RG-SI method provides an estimation for the sublayer flow, $\sf_2$, we have evaluated the reconstruction of $\sf_2$ by $\tilde{\sf}_2$. Given the reference sublayer stream function from the three-layer QG simulation, nRMSE is evaluated for $\tilde{\sf}_2$. Averages and standard deviation are computed over the variational assimilation periods as for the surface stream function.
+As the RG-SI method provides an estimation for the subsurface flow, $\sf_2$, we have evaluated the reconstruction of $\sf_2$ by $\tilde{\sf}_2$. Given the reference subsurface layer stream function from the three-layer QG simulation, nRMSE is evaluated for $\tilde{\sf}_2$. Averages and standard deviation are computed over the variational assimilation periods as for the surface stream function.
 \begin{figure}[h]
     \begin{center}
         \includegraphics[width=\textwidth]{qg3l_psi2_rmses.pdf}
@@ -182,7 +188,7 @@ To assess the relevancy of the deformation radius correction presented in~\cref{
     \caption{Model parameters in the perturbed framework. Other model parameters were retained as shown in~\cref{tab:qg3l-model-parameters}.}\label{tab:qg3l-modified-model-parameters}
 \end{table}
 
-We then conducted the same experiment as before and monitored the ability of the different models to tamper incorrect parameters and reconstruct the surface dynamics.
+We then conducted the same experiment as before and monitored the ability of the different models to overcome incorrect parameters and reconstruct the surface dynamics.
 
 \begin{figure}[h]
     \begin{center}
@@ -205,16 +211,15 @@ Here again, RG-SI accurately reconstructs the surface flow dynamics. The compari
     \caption{Averaged nRMSE values.}\label{tab:qg3l-pert-nrmses}
 \end{table}
 Relative comparison with the error scores from~\cref{tab:qg3l-nrmses} shows that, overall, RG-SI still performs worse in Z1 in the perturbed framework (absolute error difference is 0.005) and, surprisingly performs better in Z2 (reduction of error by 0.005). We reckon that this difference can be explained by the fact that the dynamics in Z2 is much more barotropic than it is in Z1. Therefore, the model performance in Z2 is not as impacted by the baroclinic radius perturbation as they are in Z1.
-Regarding RG-F, we see a degradation of its performance in the perturbed framework, notably in Z1 (absolute error difference is 0.07) and slightly in Z2 (error difference is 0.01). Nonetheless, perturbed RG-SI still outperform non-perturbed RG-F in reconstructing the surface flow of the three-layer QG model.
+Regarding RG-F, we see a degradation of its performance in the perturbed framework, notably in Z1 (absolute error difference is 0.07) and slightly in Z2 (error difference is 0.01). Nonetheless, perturbed RG-SI still outperforms non-perturbed RG-F in reconstructing the surface flow of the three-layer QG model.
 
 \subsubsection{Computational cost}
 
-In order to compare the computational cost of the RG-SI and the RG-F two methods, we monitored their respective execution time on a Nvidia RTX 4000 Ada generation GPU. On average, to run a single assimilation step (hence performing a single forward simulation along with the associated gradient descent), the RG-SI framework takes $\qty{11.3}{\second}$ ($\pm \qty{0.22}{\second}$) while the RG-F method takes $\qty{6.80}{\second}$ ($\pm \qty{0.18}{\second}$). 
-% Although the RG-SI method is substantially more complex, we also emphasize that, the RG-SI method usually converges in fewer iterations than the RG-F
+In order to compare the computational cost of the RG-SI and the RG-F methods, we monitored their respective execution time on a Nvidia RTX 4000 Ada generation GPU. On average, to run a single assimilation step (hence performing a single forward simulation along with the associated gradient descent), the RG-SI framework takes $\qty{11.3}{\second}$ ($\pm \qty{0.22}{\second}$) while the RG-F method takes $\qty{6.80}{\second}$ ($\pm \qty{0.18}{\second}$).
 
 \subsection{Validation with realistic OSSE}\label{sec:enatl60}
 
-Using surface fields from the eNATL60 simulation~\cite{brodeau2020}, we monitor RG-SI's reconstruction of a fluid with ageostrophic dynamics. We have focused on a single area of dimension $\qty{680}{\kilo\meter}$ x $\qty{1030}{\kilo\meter}$ centered on $\qty{55}{\degree}$W $\qty{40}{\degree}$N. Located at the east of the US coast, this area contains Gulf Stream meanders that drive its dynamics. We decided to retain the stratification parameters from~\cref{tab:qg3l-model-parameters} so that the resulting first baroclinic deformation radius matches that of the from the reference simulation and typical mid-latitudes values~\cite{chelton1998}. 
+Using surface fields from the eNATL60 simulation~\cite{brodeau2020}, we monitor RG-SI's reconstruction of a fluid with ageostrophic dynamics. We have focused on a single area of dimension $\qty{680}{\kilo\meter}$ x $\qty{1030}{\kilo\meter}$ centered on $\qty{55}{\degree}$W $\qty{40}{\degree}$N. Located at the east of the US coast, this area contains Gulf Stream meanders that drive its dynamics. We decided to retain the stratification parameters from~\cref{tab:qg3l-model-parameters} so that the resulting first baroclinic deformation radius matches the one from the reference simulation and typical mid-latitudes values~\cite{chelton1998}. 
 
 The model time step was set to $\dt = \qty{3600}{\second}$ for all the models and the Coriolis parameters were set to $f_0 = \qty{9.373e-5}{\per\second}$ and $\beta = \qty{1.753e-11}{\per\meter\per\second}$. For the present experiment, we decided not to include wind forcing in the model equations (that is, setting $\tau=0$ in~\cref{eq:generic-pv-rg-conservation}) as we could not retrieve a dataset for the wind-stress tensor at the surface of the ocean. Surface stream function anomaly is inferred from eNATL60's SSH and atmospheric pressures anomalies $p_{\mathrm{atm}}$, the latter being obtained from the Drakkar Forcing Set 5.2~\cite{dussin2016}. Anomalies are computed by removing its spatial average from the given field. Therefore, introducing the space-average operator ${\langle \cdot \rangle}_{XY}$, surface stream function anomaly $\Psi_{\mathrm{surf}}$ reads 
 \begin{equation}\label{def:sf-processing}
@@ -224,7 +229,7 @@ where $\rho_0$ is the reference density for water. Additional experiments were c
 
 \subsubsection{Assimilation of model error only}\label{sec:enatl60-no-icbc-exp}
 
-First, we decided to run experiments with fixed IC and BC. They both are retrieved from the reference fields, smoothed using a Gaussian filter with a standard deviation of two target grid cells, hence $\qty{20}{\kilo\meter}$. The resulting fields have an effective resolution of approximatively $\qty{80}{\kilo\meter}$. Control vectors thus only contains the reduced-basis coefficients and it sizes (depending on the model) are given in~\cref{tab:enatl60-control-vector-size}.
+First, we decided to run experiments with fixed IC and BC, using the cost function from~\cref{def:no-icbc-cost}. Both IC and BC are retrieved from the reference fields, smoothed using a Gaussian filter with a standard deviation of two target grid cells, hence $\qty{20}{\kilo\meter}$. The resulting fields have an effective resolution of approximatively $\qty{80}{\kilo\meter}$. Control vectors thus only contain the reduced-basis coefficients and its sizes (depending on the model) are given in~\cref{tab:enatl60-control-vector-size}.
 \begin{table}[h]
     \begin{center}
         \begin{tabular}{lccc}
@@ -259,9 +264,9 @@ Despite the complexity of the realistic flow, RG-SI is still able to reconstruct
     \end{center}
     \caption{Averaged nRMSE values.}\label{tab:enatl60-nrmses}
 \end{table}
-Such results indicate that a great component of the error conducted by the RG model can be explained by a field advected by geostrophic flow (whether only the sublayer geostrophic stream function or a more complex field). Regardless of the season (summer or winter), RG-SI provides an improvement over the RG-F method and substantially decreases the error that was conducted by the RG0 model.
+Such results indicate that a great component of the error from the RG model can be explained by a field advected by geostrophic flow (whether only the sublayer geostrophic stream function or a more complex field). Regardless of the season (summer or winter), RG-SI provides an improvement over the RG-F method and substantially decreases the error that was conducted by the RG0 model.
 
-The visual comparison of the surface vorticity field demonstrates the ability of the RG-SI method in reconstructing a realistic flow. An example of the vorticity fields is shown in~\cref{fig:enatl60-vorticity}. The overall comparison of the models show that RG-SI is able to reconstruct larger vortices, although its resolution prevents it from representing smaller ones. RG-SI also seems to outperform the other models in locating the larger vortices.
+The visual comparison of the surface vorticity field demonstrates the ability of the RG-SI method in reconstructing a realistic flow. An example of the vorticity fields is shown in~\cref{fig:enatl60-vorticity}. The overall comparison of the models shows that RG-SI is able to reconstruct larger vortices, although its resolution prevents it from representing smaller ones. RG-SI also seems to outperform the other models in locating the larger vortices.
 \begin{figure}[h]
     \begin{center}
         \includegraphics[width=\textwidth]{enatl60_vorticity_summer.pdf}
@@ -276,9 +281,9 @@ Then we decided to add IC and BC to the control vector. Instead of starting from
     \sf_{IC}\left(x,y\right) &=& \bar{\sf}_{IC}\left(x,y\right) + \sf_{IC}^{\prime}\left(x,y\right), \\
     \sf_{BC}\left(x,y,t\right) &=& \bar{\sf}_{BC}\left(x,y,t\right) + \sf_{BC}^{\prime}\left(x,y,t\right).
 \end{eqnarray}
-Both the perturbed state are implemented on the reduced-order basis described in~\cref{sec:ROpsi2}, only with no time dependence for the IC perturbation. We thus introduce $\theta_{IC}$ and $\theta_{BC}$, the coefficients that the IC and BC perturbations are built from. Finally, we add a background regularization on $\theta_{IC}$ and $\theta_{BC}$, penalizing the perturbations from deviating from $0$ and thus the reconstructed field from deviating from the filtered state. We use scaled identity covariance matrix, the scaling parameter of which being denoted $\gamma_{ICBC}$. The resulting loss function is detailed in~\cref{def:RG-SI-ICBC-loss}, with $\loss{obs}$ and $\loss{dyn}$ being the one described in~\cref{def:RG-SI-loss}.
+Both perturbed states are implemented on the reduced-order basis described in~\cref{sec:ROpsi2}, only with no time dependence for the IC perturbation. We thus separate $\vartheta$ into $\vartheta_{IC}$ and $\vartheta_{BC}$, the coefficients that the IC and BC perturbations are built from. Finally, we add a background regularization on $\vartheta_{IC}$ and $\vartheta_{BC}$, penalizing the perturbations from deviating from $0$ and thus the reconstructed field from deviating from the filtered state. We use scaled identity covariance matrix, the scaling parameter of which being denoted $\gamma_{ICBC}$. The resulting loss function is detailed in~\cref{def:RG-SI-ICBC-loss}, with $\loss{obs}$ and $\loss{QG}$ as described in~\cref{def:RG-SI-loss}.
 \begin{equation}\label{def:RG-SI-ICBC-loss}
-    \loss\left(\theta, \theta_{IC}, \theta_{BC} \right) = \loss{obs}\left(\theta, \theta_{IC}, \theta_{BC}\right) + \gamma \loss{dyn}\left(\theta, \theta_{IC}, \theta_{BC}\right) + \gamma_{ICBC} \left({\left\lVert \theta_{IC}\right\rVert}^{2} + {\left\lVert \theta_{BC}\right\rVert}^{2}\right)
+    \loss\left(\Theta \right) = \loss{obs}\left(\Theta\right)  + \gamma_{ICBC} \left({\left\lVert \vartheta_{IC}\right\rVert}^{2} + {\left\lVert \vartheta_{BC}\right\rVert}^{2}\right) + \gamma \loss{QG}\left(\Theta\right)
 \end{equation}
 As the IC requires 782 parameters while the BC requires another 1596, this framework considers 2378 additional parameters in the control vectors (compared to the sizes detailed in~\cref{tab:enatl60-control-vector-size}). The corresponding sizes are detailed in~\cref{tab:enatl60-icbc-control-vector-size}. Here, in the RG0 experiment we perform no optimization on the IC and BC, we solely let the model run freely using the filtered IC and BC as given.
 \begin{table}[h]
@@ -293,7 +298,21 @@ As the IC requires 782 parameters while the BC requires another 1596, this frame
     \caption{Comparison of the control vector size for the different models in the eNATL60 experiment with IC and BC in the control vector.}\label{tab:enatl60-icbc-control-vector-size}
 \end{table}
 
+\begin{figure}[h]
+    \begin{center}
+        \includegraphics[width=\textwidth]{example-image}
+    \end{center}
+    \caption{Results of the ICBC experiment}
+\end{figure}
+
 
 \subsubsection{Assimilation of sparse observations}~\label{sec:enatl60-sparse-obs}
 
 We decided to study the robustness of the error correction methods, in a context of sparse observations. In the present section we thus consider an observational setup with a single satellite track during the 20-day period. For this experiment we've fixed initial and boundary condition. The control vector is thus as described in~\cref{sec:enatl60-no-icbc-exp}.
+
+\begin{figure}[h]
+    \begin{center}
+        \includegraphics[width=\textwidth]{example-image}
+    \end{center}
+    \caption{Results of the sparse experiment}
+\end{figure}
